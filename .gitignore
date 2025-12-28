@@ -1,15 +1,14 @@
-/target/
-
-/.classpath
-/.project
-/.settings/
-
-.DS_Store
-
+target/
+*.class
+*.jar
+*.war
 *.log
 *.tmp
 *.bak
-*.class
-*.jar
+
+.DS_Store
+.settings/
+.project
+.classpath
 
 globals.properties
