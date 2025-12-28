@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.AccountMapper">
+
+	<sql id="RowNumReset">(SELECT @rownum := 0) r</sql> <!-- mysql 은 페이징 때문에 어쩔수없음 -->
+	
+	<select id="totalCountByAccount" parameterType="BaseSearchVO" resultType="int">
+		select count(*) from 사용자계정_어드민 <include refid="AccountWhere"/>
+	</select>
+	
+	<select id="getAccountList" parameterType="BaseSearchVO" resultType="AdminUserVO">
+        SELECT * FROM (
+            SELECT 
+                @rownum := @rownum + 1 AS rnum, a.*
+            FROM 
+                사용자계정_어드민 a,<include refid="RowNumReset"/>
+                <include refid="AccountWhere"/>
+            ORDER BY 
+                등록일 ASC
+        ) AS T
+       <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+    </select>
+    
+  <sql id="AccountWhere">
+	    <if test="q != null and q != ''">
+	        <where>
+	            <choose>
+	                <when test="qw == 'username'">
+	                    AND username LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '권한'">
+	                    AND 권한 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == 'name'">
+	                    AND name LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == 'email'">
+	                    AND email LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '전화번호'">
+	                    AND 전화번호 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <otherwise>
+	                    AND (
+	                        username LIKE CONCAT('%', #{q}, '%') 
+	                        OR 권한 LIKE CONCAT('%', #{q}, '%')
+	                        OR name LIKE CONCAT('%', #{q}, '%')
+	                        OR email LIKE CONCAT('%', #{q}, '%')
+	                        OR 전화번호 LIKE CONCAT('%', #{q}, '%')
+	                    )
+	                </otherwise>
+	            </choose>
+	        </where>
+	    </if>
+	</sql>
+
+	<delete id="deleteByAccount" parameterType="string">
+		delete from 사용자계정_어드민 where username = #{id}
+	</delete>
+	
+	<insert id="insertByAccount" parameterType = "AdminUserVO">
+		INSERT INTO 사용자계정_어드민 (username, password, email, 전화번호, 권한, 등록일, 수정일, name)
+		VALUES (#{username}, #{password}, #{email}, #{전화번호}, #{권한}, NOW(), NOW(), #{name})
+	</insert>
+	
+	<update id="updateByAccount" parameterType="AdminUserVO">
+	    update 사용자계정_어드민 set
+	    	name = #{name},
+	        email = #{email},  
+	        전화번호 = #{전화번호},
+	        권한 = #{권한},
+	        등록일 = #{등록일},
+	        수정일 = NOW()
+	    where username = #{username}
+	</update>
+	
+	<update id="updateByPassword" parameterType="map">
+		update 사용자계정_어드민 set
+			password = #{hashedPassword},
+			수정일 = NOW()
+		where username = #{username}
+	</update>
+
+
+</mapper>

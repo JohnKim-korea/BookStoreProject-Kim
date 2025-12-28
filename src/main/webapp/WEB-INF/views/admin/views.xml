@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE tiles-definitions PUBLIC
+    "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+    "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+
+<tiles-definitions>
+    <!-- 기본 레이아웃 정의 -->
+   <definition name="layout" template="/WEB-INF/views/admin/layouts/layout.jsp">
+        <put-attribute name="head" value="/WEB-INF/views/admin/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/admin/layouts/header.jsp" />
+        <put-attribute name="sidebar" value="/WEB-INF/views/admin/layouts/sidebar.jsp" />
+        <put-attribute name="content" value="" />        
+        <put-attribute name="footer" value="/WEB-INF/views/admin/layouts/footer.jsp" />
+    </definition>
+    
+     <definition name="layout_login" template="/WEB-INF/views/admin/layouts/layout.jsp">
+   		<put-attribute name="title" value="어드민 로그인 홈페이지" />
+        <put-attribute name="head" value="/WEB-INF/views/admin/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/admin/layouts/header.jsp" />
+        <put-attribute name="footer" value="/WEB-INF/views/admin/layouts/footer.jsp" />
+    </definition>
+    
+    <!-- 레이아웃 팝을 쓸려면 title 꼭 넣어주기 -->
+    <definition name="layout_pop" template="/WEB-INF/views/admin/layouts/layout_pop.jsp"> 
+        <put-attribute name="head" value="/WEB-INF/views/admin/layouts/head.jsp" />
+    </definition>
+
+    <!-- 관리자 대시보드 페이지 정의 -->
+    <definition name="admin.home" extends="layout">
+    	<put-attribute name="title" value="어드민 홈페이지" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/home.jsp" />
+    </definition>
+    
+    <definition name="admin.login" extends="layout_login">
+        <put-attribute name="content" value="/WEB-INF/views/admin/login.jsp" />
+    </definition>
+    
+    <!-- 계정관리 -->
+	<definition name="admin.AccountInfo" extends="layout">
+		<put-attribute name="title" value="계정관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/account/accountInfo.jsp" />
+    </definition>
+    
+    <definition name="admin.AddAccount" extends="layout_pop">
+		<put-attribute name="title" value="계정등록" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/account/accountAdd.jsp" />
+    </definition>
+    
+    <definition name="admin.UpdateAccount" extends="layout">
+		<put-attribute name="title" value="계정수정" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/account/accountUpdate.jsp" />
+    </definition>
+    <!-- 끝 -->
+    
+    
+    <!-- 자료관리 -->
+    <definition name="admin.LogList" extends="layout">
+		<put-attribute name="title" value="로그관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/logList.jsp" />
+    </definition>
+    
+    <definition name="admin.BookInfo" extends="layout">
+		<put-attribute name="title" value="도서관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/BookInfo.jsp" />
+    </definition>
+    
+     <definition name="admin.BookWrite" extends="layout_pop">
+		<put-attribute name="title" value="도서(등록/수정)" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/BookWrite.jsp" />
+    </definition>
+    
+     <definition name="admin.FreeBoardInfo" extends="layout">
+		<put-attribute name="title" value="자유게시판관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/FreeBoardInfo.jsp" />
+    </definition>
+    
+      <definition name="admin.FreeBoardView" extends="layout_pop">
+		<put-attribute name="title" value="자유게시판_상세보기" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/FreeBoardView.jsp" />
+    </definition>
+    
+    <definition name="admin.NoticeInfo" extends="layout">
+		<put-attribute name="title" value="공지사항관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/NoticeInfo.jsp" />
+    </definition>
+    
+     <definition name="admin.NoticeWrite" extends="layout_pop">
+		<put-attribute name="title" value="공지사항(등록/수정)" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/NoticeWrite.jsp" />
+    </definition>
+    
+     <definition name="admin.PurChaseList" extends="layout">
+		<put-attribute name="title" value="구매내역 관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/PurChaseList.jsp" />
+    </definition>
+   
+     <definition name="admin.PurChaseWrite" extends="layout_pop">
+		<put-attribute name="title" value="구매내역 수정" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/PurChaseWrite.jsp" />
+    </definition>
+    
+      <definition name="admin.InquiryList" extends="layout">
+		<put-attribute name="title" value="1:1문의관리" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/InquireInfo.jsp" />
+    </definition>
+   
+     <definition name="admin.inquiryWrite" extends="layout_pop">
+		<put-attribute name="title" value="문의답변" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/store/InquireWrite.jsp" />
+    </definition>
+    
+    <!-- 끝-->
+    
+    <!-- 통계관리 -->
+     <definition name="admin.StoreStat" extends="layout">
+		<put-attribute name="title" value="자료현황" />
+        <put-attribute name="content" value="/WEB-INF/views/admin/stat/StoreStat.jsp" />
+    </definition>
+    
+    
+    
+    <!-- 끝  -->
+   
+</tiles-definitions>

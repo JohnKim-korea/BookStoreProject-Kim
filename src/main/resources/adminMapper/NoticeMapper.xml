@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.NoticeMapper">
+<sql id="RowNumReset">
+    (SELECT @rownum := 0) r
+</sql> <!-- mysql은 페이징 때문에 어쩔 수 없음 -->
+
+<select id="totalCountByNotice" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from 공지사항 <include refid="NoticeWhere"/>
+</select>
+
+<select id="selectOnByNotice" parameterType="string" resultType="NoticeVO" >
+	select * from 공지사항 where ID = #{value}
+</select>
+
+<select id="getNoticeList" parameterType="BaseSearchVO" resultType="NoticeVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            공지사항 a,<include refid="RowNumReset"/>
+            <include refid="NoticeWhere"/>
+        ORDER BY 
+            ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="NoticeWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '저자'">
+                    AND 저자 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'CONTENT'">
+                    AND CONTENT LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR 저자 LIKE CONCAT('%', #{q}, '%')
+                        OR CONTENT LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>
+        
+         <if test="gubun5 != null and gubun5 != ''">
+            AND 활성화 = #{gubun5}
+        </if>  
+                     
+    </where>
+</sql>
+
+<insert id="insertByNotice" parameterType="NoticeVO">
+    INSERT INTO 공지사항 (
+        ID,
+        TITLE,
+        CONTENT,
+        저자,
+        활성화,
+        조회수,
+        우선순위,
+        등록일,
+        수정일,
+        멀티미디어
+    ) VALUES (
+        (SELECT IFNULL(MAX(ID), 0) + 1 FROM 공지사항 a),
+        #{TITLE},
+        #{CONTENT},
+        #{저자},
+        #{활성화},
+        0,
+        0,
+        NOW(),
+        NOW(),
+        #{멀티미디어}
+    )
+</insert>
+
+<update id="updateByNotice" parameterType="NoticeVO"> <!-- 조회수 업데이트는 프론트단에서 하는게 맞음 -->
+    UPDATE 공지사항
+    SET 
+        TITLE = #{TITLE},
+        CONTENT = #{CONTENT},
+        저자 = #{저자},
+        활성화 = #{활성화},
+        우선순위 = #{우선순위},
+        멀티미디어 = #{멀티미디어},
+        수정일 = NOW()
+    WHERE 
+        ID = #{ID}
+</update>
+
+<delete id="deleteByNotice" parameterType="string">
+	DELETE FROM 공지사항 WHERE ID = #{value}
+</delete>
+
+<update id="updateByMultiMidia" parameterType="NoticeVO">
+	UPDATE 공지사항 SET 
+		멀티미디어 = #{멀티미디어},
+		수정일 = NOW()
+	WHERE ID = #{ID}
+</update>
+
+</mapper>

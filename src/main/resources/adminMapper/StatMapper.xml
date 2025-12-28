@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.StatMapper">
+
+<select id="getStoreStatCount" resultType="int">
+	select count(*) from BOOKS
+</select>
+
+
+<select id="getStoreStat" parameterType="BaseSearchVO" resultType="map">
+	SELECT 
+		 <choose>
+		 	<when test="gubun2 != null and gubun2 != ''">
+				CASE 
+				    WHEN (gubun3 IS NULL OR gubun3 = '') THEN '미정'
+				    ELSE gubun3
+				END 
+			</when>
+		 	<when test="gubun != null and gubun != ''">
+		 		CASE 
+				    WHEN (gubun2 IS NULL OR gubun2 = '') THEN '미정'
+				    ELSE gubun2
+				END
+		 	</when>
+		 	<otherwise>gubun</otherwise>
+		 </choose> AS DATA 
+	,COUNT(*) AS CNT
+	FROM BOOKS 
+	<where>
+		<if test="gubun != null and gubun != ''">
+			AND	gubun = #{gubun}
+		</if>
+		
+		 <if test="gubun2 != null and gubun2 != ''">
+        	<choose>
+        		<when test="gubun2 != null and gubun2 == '미정'">
+        			AND (gubun2 = '' OR gubun2 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND gubun2 = #{gubun2}
+        		</otherwise>
+        	</choose>
+        </if>
+        
+        <if test="gubun3 != null and gubun3 != ''">
+            <choose>
+        		<when test="gubun3 != null and gubun3 == '미정'">
+        			AND (gubun3 = '' OR gubun3 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND gubun3 = #{gubun3}
+        		</otherwise>
+        	</choose>
+        </if>
+        
+	</where>
+	GROUP BY 
+	 <choose>
+		 	<when test="gubun2 != null and gubun2 != ''">gubun3</when>
+		 	<when test="gubun != null and gubun != ''">gubun2</when>
+		 	<otherwise>gubun</otherwise>
+	</choose>
+</select> <!-- gubun2 , gubun3 수정 -->
+
+
+</mapper>

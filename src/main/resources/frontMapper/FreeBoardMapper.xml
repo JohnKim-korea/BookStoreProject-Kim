@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.front.depository.FreeBoardInterface">
+
+<sql id="RowNumReset">(SELECT @rownum := 0) r</sql> <!-- mysql 은 페이징 때문에 어쩔수없음 -->
+
+
+<select id="totalCountByFreeBoard" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from 자유게시판 <include refid="BoardWhere"/>
+</select>
+
+<select id="getFreeBoardList" parameterType="BaseSearchVO" resultType="FreeBoardVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            자유게시판 a,<include refid="RowNumReset"/>
+            <include refid="BoardWhere"/>
+        ORDER BY 
+            ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="BoardWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '이름'">
+                    AND 이름 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'CONTENT'">
+                    AND CONTENT LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR 이름 LIKE CONCAT('%', #{q}, '%')
+                        OR CONTENT LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>                 
+    </where>
+</sql>
+
+
+<select id="selectOnByBoard" parameterType="string" resultType="FreeBoardVO" >
+	SELECT * FROM 자유게시판 WHERE ID = #{value}
+</select>
+
+<insert id="insertByFreeBoard" parameterType="FreeBoardVO" >
+	 INSERT INTO 자유게시판 (
+        ID,
+        TITLE,
+        CONTENT,
+        아이디,
+        이름,
+        조회수,
+        등록일,
+        수정일,
+        멀티미디어
+    ) VALUES (
+        (SELECT IFNULL(MAX(ID), 0) + 1 FROM 자유게시판 a),
+        #{TITLE},
+        #{CONTENT},
+        #{아이디},
+        #{이름},
+        0,
+        NOW(),
+        NOW(),
+        #{멀티미디어}
+    )
+</insert>
+
+<update id="updateByCountFreeBoard" parameterType="string">
+	UPDATE 자유게시판
+	SET 조회수 = 조회수 + 1
+	WHERE ID = #{value};
+</update>
+
+
+<update id="updateByFreeBoard" parameterType="FreeBoardVO">
+    UPDATE 자유게시판
+    SET 
+        TITLE = #{TITLE},
+        CONTENT = #{CONTENT},
+        멀티미디어 = #{멀티미디어},
+        수정일 = NOW()
+    WHERE 
+        ID = #{ID}
+</update>
+
+<select id="selectTop2Board" resultType="FreeBoardVO">
+	select * from 자유게시판 a order by 조회수 desc LIMIT 2
+</select>
+
+<select id="selectTop10Board" resultType="FreeBoardVO">
+	select * from 자유게시판 a order by ID desc LIMIT 10
+</select>
+
+<delete id="deleteByFreeBoard" parameterType="string">
+	DELETE FROM 자유게시판 WHERE ID = #{value}
+</delete>
+
+<!-- 마이페이지 -->
+<select id="totalCountByMyPageFreeBoard" parameterType="FreeBoardVO" resultType="int">
+	select count(*) from 자유게시판 <include refid="myBoardWhere"/>
+</select>
+
+<select id="getMyPageFreeBoardList" parameterType="FreeBoardVO" resultType="FreeBoardVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            자유게시판 a,<include refid="RowNumReset"/>
+            <include refid="myBoardWhere"/>
+        ORDER BY 
+            ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+
+<sql id="myBoardWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '이름'">
+                    AND 이름 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'CONTENT'">
+                    AND CONTENT LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR 이름 LIKE CONCAT('%', #{q}, '%')
+                        OR CONTENT LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>
+        AND 아이디 = #{아이디}                
+    </where>
+</sql>
+
+</mapper>

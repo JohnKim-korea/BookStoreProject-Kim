@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.front.depository.StoreInterface">
+<!-- 책 혹은 공지사항 Mapper -->
+<sql id="RowNumReset">(SELECT @rownum := 0) r</sql>
+
+
+<select id="totalCountByFrontNotice" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from 공지사항 <include refid="FrontNoticeWhere"/>
+</select>
+
+<select id="selectOnByFrontNotice" parameterType="string" resultType="NoticeVO" >
+	select * from 공지사항 where ID = #{value}
+</select>
+
+<select id="getNoticeFrontList" parameterType="BaseSearchVO" resultType="NoticeVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            공지사항 a,<include refid="RowNumReset"/>
+            <include refid="FrontNoticeWhere"/>
+        ORDER BY 
+            ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="FrontNoticeWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '저자'">
+                    AND 저자 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'CONTENT'">
+                    AND CONTENT LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR 저자 LIKE CONCAT('%', #{q}, '%')
+                        OR CONTENT LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>                    
+    </where>
+</sql>
+
+<select id="getNoticeTop10" resultType="NoticeVO">
+	SELECT * FROM 공지사항 where 활성화 = 'y' order by 조회수 desc LIMIT 10
+</select>
+
+<select id="getNoticeTop5" resultType="NoticeVO">
+	SELECT * FROM 공지사항 where 활성화 = 'y' order by 조회수 desc LIMIT 5
+</select>
+
+<update id="updateByCountNotice" parameterType="string">
+	UPDATE 공지사항
+	SET 조회수 = 조회수 + 1
+	WHERE ID = #{value};
+</update>
+
+<select id="getSuggestBooks" resultType="BooksVO">
+	select * from BOOKS where 추천 = 'y'
+</select>
+
+<!-- 구매내역 -->
+<select id="totalCountByPurChase" parameterType="PurChaseVO" resultType="int">
+	select count(*) from 구매내역 <include refid="FrontPurChaseWhere"/>
+</select>
+
+<update id="updateReceipt" parameterType="string"> <!-- 처리완료 -->
+	update 구매내역 set RECEIPT = 'F',처리완료일 = NOW() where P_ID = #{value}
+</update>
+
+<select id="getPurChaseList" parameterType="PurChaseVO" resultType="PurChaseVO">
+	 SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            구매내역 a,<include refid="RowNumReset"/>
+            <include refid="FrontPurChaseWhere"/>
+        ORDER BY 
+            P_ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="FrontPurChaseWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'BOOK_TITLE'">
+                    AND BOOK_TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'PROBLEM'">
+                    AND PROBLEM LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'RECEIPT'">
+                    AND RECEIPT LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        BOOK_TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR PROBLEM LIKE CONCAT('%', #{q}, '%')
+                        OR RECEIPT LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>  
+        AND RECEIPT != 'F'
+        AND USER_ID = #{USER_ID}            
+    </where>
+</sql>
+
+<!-- 1:1문의하기 -->
+<select id="getTotalCountByInquiry" parameterType="InquiryVO" resultType="int">
+	select count(*) from INQUIRY  <include refid="InquiryWhere"/>
+</select>
+
+<select id="getInquiryList" parameterType="InquiryVO" resultType="InquiryVO">
+	 SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            INQUIRY a,<include refid="RowNumReset"/>
+            <include refid="InquiryWhere"/>
+        ORDER BY 
+            ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="InquiryWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '질문'">
+                    AND 질문 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '답변'">
+                    AND 답변 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == '답변자'">
+                    AND 답변자 LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR 질문 LIKE CONCAT('%', #{q}, '%')
+                        OR 답변 LIKE CONCAT('%', #{q}, '%')
+                        OR 답변자 LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>  
+        AND USER_ID = #{USER_ID}            
+    </where>
+</sql>
+
+<select id="getInquiryOne" parameterType="string" resultType="InquiryVO">
+	select * from INQUIRY where ID = #{value}
+</select>
+
+<insert id="insertInquiry" parameterType="InquiryVO"> <!-- 답변일은 어드민페이지에서 작성 -->
+    INSERT INTO INQUIRY (
+        ID, TITLE, 질문, 답변, USER_ID, 이름, 답변자, 이미지, IMGNAME, 등록일, 수정일,문의여부
+    ) VALUES (
+        (SELECT IFNULL(MAX(ID), 0) + 1 FROM INQUIRY a),
+        #{TITLE},
+        #{질문},
+        #{답변},
+        #{USER_ID},
+        #{이름},
+        #{답변자},
+        #{이미지},
+        #{IMGNAME},
+        NOW(),
+        NOW(),
+       '문의중'
+    )
+</insert>
+
+<!-- 사용자 질문 수정 -->
+<update id="updateInquiry" parameterType="InquiryVO">
+	update INQUIRY set 
+		TITLE = #{TITLE},
+		질문 = #{질문},
+		이미지 = #{이미지},
+		IMGNAME = #{IMGNAME},
+		수정일 = NOW()
+	where ID = #{ID}
+</update>
+
+<delete id="deleteInquiry" parameterType="string">
+	delete from INQUIRY where ID = #{value}
+</delete>
+
+<select id="getInquiryImgName" parameterType="string" resultType="string">
+	select IMGNAME from INQUIRY where ID = #{value}
+</select>
+
+</mapper>

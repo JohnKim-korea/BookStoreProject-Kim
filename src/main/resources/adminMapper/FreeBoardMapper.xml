@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.FreeBoardMapper">
+<sql id="RowNumReset">
+    (SELECT @rownum := 0) r
+</sql> <!-- mysql은 페이징 때문에 어쩔 수 없음 -->
+
+<!-- 자유게시판 -->
+	<select id="totalCountByFreeBoard" parameterType="BaseSearchVO" resultType="int">
+		select count(*) from 자유게시판 <include refid="BoardWhere"/>
+	</select>
+
+	<select id="getFreeBoardList" parameterType="BaseSearchVO" resultType="FreeBoardVO">
+	    SELECT * FROM (
+	        SELECT 
+	            @rownum := @rownum + 1 AS rnum, a.*
+	        FROM 
+	            자유게시판 a,<include refid="RowNumReset"/>
+	            <include refid="BoardWhere"/>
+	        ORDER BY 
+	            ID DESC 
+	    ) AS T
+	    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+	</select>
+	
+	<sql id="BoardWhere">
+	    <where>
+	        <if test="q != null and q != ''">
+	            <choose>
+	                <when test="qw == 'TITLE'">
+	                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '이름'">
+	                    AND 이름 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == 'CONTENT'">
+	                    AND CONTENT LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <otherwise>
+	                    AND (
+	                        TITLE LIKE CONCAT('%', #{q}, '%') 
+	                        OR 이름 LIKE CONCAT('%', #{q}, '%')
+	                        OR CONTENT LIKE CONCAT('%', #{q}, '%')
+	                    )
+	                </otherwise>
+	            </choose>
+	        </if>                 
+	    </where>
+	</sql>
+	
+	<select id="selectOnByBoard" parameterType="string" resultType="FreeBoardVO" >
+		SELECT * FROM 자유게시판 WHERE ID = #{value}
+	</select>
+	
+	<delete id="deleteByFreeBoard" parameterType="string">
+	   delete from 자유게시판 where ID = #{value}
+	</delete>
+</mapper>

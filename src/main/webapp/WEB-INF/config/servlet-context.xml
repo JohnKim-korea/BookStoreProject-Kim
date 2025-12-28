@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans:beans
+	xmlns="http://www.springframework.org/schema/mvc"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:beans="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:tiles="http://www.springframework.org/schema/tiles"
+	xsi:schemaLocation="http://www.springframework.org/schema/mvc 
+        				http://www.springframework.org/schema/mvc/spring-mvc.xsd
+        				http://www.springframework.org/schema/beans
+        				http://www.springframework.org/schema/beans/spring-beans.xsd
+        				http://www.springframework.org/schema/context
+        				http://www.springframework.org/schema/context/spring-context.xsd
+        				http://www.springframework.org/schema/tiles
+        				http://www.springframework.org/schema/tiles/spring-tiles.xsd">
+
+	<!-- Spring MVC 설정 시작 -->
+	<!-- 스캔한 페키지 내부의 클래스중 Controller 어노테이션을 가지고있는 클래스들을 Controller로 로딩하도록 한다. -->
+	<annotation-driven />
+
+	<!-- 스캔한 bean들이 모여있는 패키지를 지정한다. -->
+	<context:component-scan base-package="LibaryAdmin.admin.Config" />
+	<!-- controller -->
+	<context:component-scan base-package="LibaryAdmin.admin.Controller,LibraryAdmin.front.Controller" />
+	<!-- service -->
+	<context:component-scan base-package="LibaryAdmin.admin.service,LibraryAdmin.front.service" />
+
+	<!-- <beans:bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"> 
+		<beans:property name="prefix" value="/WEB-INF/views/admin/" /> <beans:property 
+		name="suffix" value=".jsp" /> </beans:bean> -->
+
+	<!-- 버전1 -->
+	<!-- <beans:bean id="tilesConfigurer" class="org.springframework.web.servlet.view.tiles3.TilesConfigurer">
+	    <beans:property name="definitions">
+	        <beans:list>
+	            <beans:value>/WEB-INF/views/admin/views.xml</beans:value>
+	        </beans:list>
+	    </beans:property>
+	</beans:bean> -->
+	
+	<!-- <beans:bean id="tilesViewResolver" class="org.springframework.web.servlet.view.tiles3.TilesViewResolver"/> -->
+	
+	<!-- 단일 TilesConfigurer -->
+	<beans:bean id="tilesConfigurer" class="org.springframework.web.servlet.view.tiles3.TilesConfigurer">
+	    <beans:property name="definitions">
+	        <beans:list>
+	            <beans:value>/WEB-INF/views/admin/views.xml</beans:value>
+	            <beans:value>/WEB-INF/views/front/views.xml</beans:value>
+	        </beans:list>
+	    </beans:property>
+	</beans:bean>
+	
+	<beans:bean id="tilesViewResolver" class="org.springframework.web.servlet.view.tiles3.TilesViewResolver"/> 
+	
+
+
+	<!-- 정적파일 저장 -->
+	<resources mapping="/resources/**" location="/resources/" />
+	
+	<!-- 이미지 파일 -->
+	<resources mapping="/images/**" location="file:///Users/kimminseok/Documents/BooksImg/" />
+	
+	<!-- 공지사항 파일 -->
+	<resources mapping="/summernoteImage/**" location="file:///Users/kimminseok/Documents/summernote_image/" />
+	
+	<!-- 자유게시판 파일 -->
+	<resources mapping="/freeBoardImage/**" location="file:///Users/kimminseok/Documents/freeBoardImage/" />
+	
+	<!-- 1:1 문의 이미지 파일 -->
+	<resources mapping="/inquiryImage/**" location="file:///Users/kimminseok/Documents/InquireIMG/" />
+	
+	
+	<!-- 파일 업로드 설정 -->
+	<beans:bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+	    <!-- 인코딩 설정 -->
+	   <beans:property name="defaultEncoding" value="UTF-8"/>
+	    <!-- 최대 업로드 파일 크기 (예: 10MB) -->
+	   <beans:property name="maxUploadSize" value="10000000"/>
+	    <!-- 메모리 내에서 처리할 수 있는 최대 크기 -->
+	   <beans:property name="maxInMemorySize" value="10000000"/>
+	</beans:bean>
+	
+</beans:beans>

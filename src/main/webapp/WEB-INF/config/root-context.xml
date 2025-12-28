@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://mybatis.org/schema/mybatis-spring
+           http://mybatis.org/schema/mybatis-spring.xsd
+           http://www.springframework.org/schema/tx
+           http://www.springframework.org/schema/tx/spring-tx.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+           
+    <!-- 2025-12-28 추가 
+    	 xmlns:context="http://www.springframework.org/schema/context"
+    	 http://www.springframework.org/schema/context
+         http://www.springframework.org/schema/context/spring-context.xsd
+         <context:property-placeholder location="classpath:properties/globals.properties"/>
+    	 추가 보안을 위해서  global.properties 연동
+     -->
+	 <context:property-placeholder location="classpath:properties/globals.properties"/>
+	
+    <!-- 데이터 소스 빈 정의 -->
+   <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
+	    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+	    <property name="url" value="jdbc:mysql://${db.address}:${db.port}/${db.project}" />
+	    <property name="username" value="${db.username}" />
+	    <property name="password" value="${db.password}" />
+	</bean>
+   
+
+
+    <!-- SqlSessionFactory 빈 정의 -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="configLocation" value="classpath:config/mybatis-config.xml"/>
+      	<property name="mapperLocations">
+	        <list>
+	            <value>classpath:/adminMapper/*</value>
+	            <value>classpath:/frontMapper/*</value>
+	        </list>
+	    </property> <!-- 매퍼 XML 파일 경로 -->
+    </bean>    
+
+    <!-- SqlSessionTemplate 빈 정의 -->
+    <bean id="sqlSessionTemplate" class="org.mybatis.spring.SqlSessionTemplate">
+        <constructor-arg ref="sqlSessionFactory"/>
+    </bean>
+
+    <!-- Mapper 인터페이스를 자동으로 스캔하는 설정 -->
+    <mybatis-spring:scan base-package="LibaryAdmin.admin.depository"/>
+    <mybatis-spring:scan base-package="LibaryAdmin.front.depository"/>
+    
+      <!-- 트랜잭션 매니저 설정 -->
+    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+
+    <!-- 트랜잭션 지원 활성화 -->
+    <tx:annotation-driven transaction-manager="transactionManager" />
+    
+
+</beans>

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.StoreMapper">
+
+<sql id="RowNumReset">
+    (SELECT @rownum := 0) r
+</sql> <!-- mysql은 페이징 때문에 어쩔 수 없음 -->
+
+<select id="totalCountByBooks" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from BOOKS <include refid="BooksWhere"/>
+</select>
+
+<select id="getBooksList" parameterType="BaseSearchVO" resultType="BooksVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            BOOKS a,<include refid="RowNumReset"/>
+            <include refid="BooksWhere"/>
+        ORDER BY 
+            BOOK_ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+<sql id="BooksWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'AUTHOR'">
+                    AND AUTHOR LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'PUBLISHER'">
+                    AND PUBLISHER LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'ISBN'">
+                    AND ISBN LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'DESCRIPTION'">
+                    AND DESCRIPTION LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR AUTHOR LIKE CONCAT('%', #{q}, '%')
+                        OR PUBLISHER LIKE CONCAT('%', #{q}, '%')
+                        OR ISBN LIKE CONCAT('%', #{q}, '%')
+                        OR DESCRIPTION LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>
+
+        <if test="gubun != null and gubun != ''">
+            AND GUBUN = #{gubun}
+        </if>
+        <if test="gubun2 != null and gubun2 != ''">
+        	<choose>
+        		<when test="gubun2 != null and gubun2 == '미정'">
+        			AND (GUBUN2 = '' OR GUBUN2 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN2 = #{gubun2}
+        		</otherwise>
+        	</choose>
+        </if>
+        <if test="gubun3 != null and gubun3 != ''">
+            <choose>
+        		<when test="gubun3 != null and gubun3 == '미정'">
+        			AND (GUBUN3 = '' OR GUBUN3 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN3 = #{gubun3}
+        		</otherwise>
+        	</choose>
+        </if>
+        <if test="gubun5 != null and gubun5 != ''">
+            AND 추천 = #{gubun5}
+        </if>               
+    </where>
+</sql> <!-- gubun2 , gubun3 수정 -->
+
+	<delete id="deleteByBooks" parameterType="string">
+		delete from BOOKS where BOOK_ID = #{id}
+	</delete>
+	
+	<insert id="insertByBooks" parameterType="BooksVO">
+	    INSERT INTO BOOKS (
+	        BOOK_ID, 
+	        TITLE, 
+	        AUTHOR, 
+	        PUBLISHER, 
+	        PUB_DATE, 
+	        ISBN, 
+	        PRICE, 
+	        DESCRIPTION, 
+	        gubun, 
+	        gubun2, 
+	        gubun3, 
+	        이미지,
+	        등록일, 
+	        수정일, 
+	        SEQ, 
+	        수량,
+	        IMGNAME,
+	        추천
+	    ) VALUES (
+	        (SELECT IFNULL(MAX(BOOK_ID), 0) + 1 FROM BOOKS a), 
+	        #{TITLE}, 
+	        #{AUTHOR}, 
+	        #{PUBLISHER}, 
+	        #{PUB_DATE}, 
+	        #{ISBN}, 
+	        #{PRICE}, 
+	        #{DESCRIPTION}, 
+	        #{gubun}, 
+	        #{gubun2}, 
+	        #{gubun3}, 
+	        #{이미지},  
+	        NOW(),         
+	        NOW(),         
+	        #{SEQ}, 
+	        #{수량},
+	        #{IMGNAME},
+	        #{추천}
+	    )
+	</insert>
+	
+	<update id="updateByBooks" parameterType="BooksVO">
+	    UPDATE BOOKS
+	    SET
+	        TITLE = #{TITLE},
+	        AUTHOR = #{AUTHOR},  
+	        PUBLISHER = #{PUBLISHER},
+	        PUB_DATE = #{PUB_DATE},
+	        ISBN = #{ISBN},
+	        PRICE = #{PRICE},
+	        DESCRIPTION = #{DESCRIPTION},
+	        gubun = #{gubun},
+	        gubun2 = #{gubun2},
+	        gubun3 = #{gubun3},
+	        이미지 = #{이미지}, 
+	        수정일 = NOW(),             
+	        SEQ = #{SEQ},
+	        수량 = #{수량},
+	        IMGNAME = #{IMGNAME},
+	        추천 = #{추천}
+	    WHERE BOOK_ID = #{BOOK_ID}
+	</update>
+	
+	<select id="selectOneByBook" parameterType="string" resultType="BooksVO">
+		SELECT * FROM BOOKS WHERE BOOK_ID = #{value}
+	</select>
+	
+	<select id="getGubunList" resultType="string">
+		select gubun from BOOKS group by gubun
+		having gubun is not null order by gubun
+	</select>
+	
+	<select id="getGubun2List" parameterType="string" resultType="string">
+		select
+			case
+				when (gubun2 is null or gubun2 = '') then '미정'
+				else gubun2
+			end as gubun2
+		from BOOKS where gubun = #{value} group by gubun2
+		order by gubun2
+	</select>
+	
+	<select id="getGubun3List" parameterType="map" resultType="string">
+		select 
+			case
+				when (gubun3 is null or gubun3 = '') then '미정'
+				else gubun3
+			end as gubun3
+		from BOOKS where gubun = #{gubun} and gubun2 = #{gubun2} group by gubun3
+		order by gubun3
+	</select>
+	
+	<select id="getImgName" parameterType="string" resultType="string">
+		select IMGNAME from BOOKS where BOOK_ID = #{value}
+	</select>
+	
+	<select id="boolPurChase" parameterType="string" resultType="boolean">
+	    SELECT CASE 
+	        WHEN EXISTS (SELECT 1 FROM 구매내역 WHERE BOOK_ID = #{value}) THEN 1
+	        ELSE 0
+	    END
+	    AS result
+	</select>
+	
+	<update id="updatePurChaseImgName" parameterType="BooksVO">
+		update 구매내역 set P_IMGNAME = #{IMGNAME} where BOOK_ID = #{BOOK_ID}
+	</update>
+	
+	<select id="boolPurChaseTwoMore" parameterType="string" resultType="boolean">
+		SELECT CASE 
+		WHEN EXISTS (SELECT 1 FROM 구매내역 a WHERE (select count(*) from 구매내역 b where BOOK_ID = #{value}) >= 2) THEN 1
+		ELSE 0 END
+		AS result;
+	</select>
+	
+	<!-- 구매내역 -->
+	
+	<select id="totalCountByPurChase" parameterType="BaseSearchVO" resultType="int">
+		select count(*) from 구매내역 <include refid="PurChaseWhere"/>
+	</select>
+	
+	<select id="getPurChaseList" parameterType="BaseSearchVO" resultType="PurChaseVO">
+		 SELECT * FROM (
+	        SELECT 
+	            @rownum := @rownum + 1 AS rnum, a.*
+	        FROM 
+	            구매내역 a,<include refid="RowNumReset"/>
+	            <include refid="PurChaseWhere"/>
+	        ORDER BY 
+	            P_ID DESC 
+	    ) AS T
+	    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+	</select>
+	
+	<sql id="PurChaseWhere">
+	    <where>
+	        <if test="q != null and q != ''">
+	            <choose>
+	                <when test="qw == 'BOOK_TITLE'">
+	                    AND BOOK_TITLE LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == 'PROBLEM'">
+	                    AND PROBLEM LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == 'NAME'">
+	                    AND 이름 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                 <when test="qw == 'ADDRESS'">
+	                    AND ADDRESS LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                 <when test="qw == 'P_ISBN'">
+	                    AND P_ISBN LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                 <when test="qw == 'USER_ID'">
+	                    AND USER_ID LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <otherwise>
+	                    AND (
+	                        BOOK_TITLE LIKE CONCAT('%', #{q}, '%') 
+	                        OR PROBLEM LIKE CONCAT('%', #{q}, '%')
+	                        OR ADDRESS LIKE CONCAT('%', #{q}, '%')
+	                        OR USER_ID LIKE CONCAT('%', #{q}, '%')
+	                        OR P_ISBN LIKE CONCAT('%', #{q}, '%')
+	                        OR 이름 LIKE CONCAT('%', #{q}, '%')
+	                    )
+	                </otherwise>
+	            </choose>
+	        </if>  
+	        <if test = "gubun != null and gubun != ''">
+	        	AND P_ID = #{gubun}
+	        </if>
+	        
+	        <if test = "gubun2 != null and gubun2 != ''">
+	        	AND RECEIPT = #{gubun2}
+	        </if> 
+	        
+	          <if test = "gubun3 != null and gubun3 != ''">
+	        	AND P_DATE = #{gubun3}
+	        </if>                
+	    </where>
+	</sql>
+	
+	<select id="selectOnePurChase" parameterType="string" resultType="PurChaseVO">
+		select * from 구매내역 where P_ID = #{value}
+	</select>
+	
+	<delete id="deletePurChase" parameterType="string">
+		delete from 구매내역 where P_ID = #{P_ID}
+	</delete>
+	
+	<update id="updatePurChase" parameterType="PurChaseVO">
+		update 
+			구매내역
+		set PROBLEM = #{PROBLEM},
+			RECEIPT = #{RECEIPT}
+		where
+			 P_ID = #{P_ID}
+	</update>
+	
+	
+	<!-- 구매내역 백업 컬럼들 -->
+	<sql id="PurChaseCols">
+	    P_ID as 구매번호,
+	    BOOK_ID as 책아이디,
+	    BOOK_TITLE as 책제목,
+	    P_ISBN as 시리얼넘버,
+	    USER_ID as 사용자아이디,
+	    P_DATE as 구매날짜,
+	    P_SIZE as 구매갯수,
+	    case 
+	        when RECEIPT = 'F' then '처리완료'
+	        when RECEIPT = 'P' then '문제발생'
+	        when RECEIPT = 'N' then '접수중'
+	        when RECEIPT = 'Y' then '접수완료'
+	        else '기타'
+	    end as 접수여부,
+	    PROBLEM as 문제발생원인,
+	    이름 as 구매자,
+	    전화번호,
+	    ADDRESS as 주소,
+	    총가격,
+	    처리완료일,
+	    case 
+	        when 구매방식 = 'K' then '카카오페이'
+	        else '기타'
+	    end as 구매방식
+	</sql>
+	
+	<select id="finishPurChaseList" resultType="map">
+	    select <include refid="PurChaseCols"/> 
+	    from 구매내역 
+	    where RECEIPT IN ('F', 'R')
+	</select>
+	
+	<delete id="deleteFinishPurChase">
+		delete from 구매내역 where  RECEIPT IN ('F', 'R')
+	</delete>	
+	
+	<select id="selectExcelDownloadPurChase" parameterType="string" resultType="map">
+		select <include refid="PurChaseCols"/>  from 구매내역 where P_ID = #{value}
+	</select>
+	
+	<!-- 1:1 문의하기 -->
+	<select id="getTotalAdminCountByInquiry" parameterType="BaseSearchVO" resultType="int">
+		select count(*) from INQUIRY  <include refid="InquiryAdminWhere"/>
+	</select>
+	
+	<select id ="getInquireImgName" parameterType="string" resultType = "string">
+		select IMGNAME from INQUIRY where ID = #{value}
+	</select>
+	
+	<select id="getInquiryAdminList" parameterType="BaseSearchVO" resultType="InquiryVO">
+		 SELECT * FROM (
+	        SELECT 
+	            @rownum := @rownum + 1 AS rnum, a.*
+	        FROM 
+	            INQUIRY a,<include refid="RowNumReset"/>
+	            <include refid="InquiryAdminWhere"/>
+	        ORDER BY 
+	            ID DESC 
+	    ) AS T
+	    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+	</select>
+	
+	<sql id="InquiryAdminWhere">
+	    <where>
+	        <if test="q != null and q != ''">
+	            <choose>
+	                <when test="qw == 'TITLE'">
+	                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '질문'">
+	                    AND 질문 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '답변'">
+	                    AND 답변 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '답변자'">
+	                    AND 답변자 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <otherwise>
+	                    AND (
+	                        TITLE LIKE CONCAT('%', #{q}, '%') 
+	                        OR 질문 LIKE CONCAT('%', #{q}, '%')
+	                        OR 답변 LIKE CONCAT('%', #{q}, '%')
+	                        OR 답변자 LIKE CONCAT('%', #{q}, '%')
+	                    )
+	                </otherwise>
+	            </choose>
+	        </if>
+	        <if test="gubun != null and gubun != ''">        
+	       		 AND 문의여부 = #{gubun} 
+	        </if>          
+	    </where>
+	</sql>
+	
+	<select id="getAdminInquiryOne" parameterType="string" resultType="InquiryVO">
+		select * from INQUIRY where ID = #{value}
+	</select>
+	
+	<update id="updateInquiryAnswer" parameterType="InquiryVO">
+		update INQUIRY set 
+			답변 = #{답변},
+			답변자 = #{답변자},
+			답변일 = NOW(),
+			문의여부 = #{문의여부}
+		where ID = #{ID}
+	</update>
+	
+	<delete id="deleteAdminInquiry" parameterType="string">
+		delete from INQUIRY where ID = #{value}
+	</delete>
+	
+</mapper>

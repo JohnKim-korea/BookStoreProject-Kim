@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.admin.depository.AdminLogMapper">
+
+<sql id="RowNumReset">(SELECT @rownum := 0) r</sql>
+
+<insert id="InsertByAdminLog" parameterType="AdminLogVO">
+    INSERT INTO ADMIN_USER_LOG (pk_num, 이름, 액션, 권한, 위치, 등록일, 내용, 성공여부)
+    VALUES ((SELECT IFNULL(MAX(pk_num), 0) + 1 FROM ADMIN_USER_LOG a), #{이름}, #{액션}, #{권한}, #{위치}, NOW(), #{내용}, #{성공여부})
+</insert>
+
+
+<select id="totalCountByAdminLog" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from ADMIN_USER_LOG <include refid="AdminLogWhere"/>
+</select>
+
+<delete id="deleteByAdminLog" parameterType="string">
+	DELETE FROM ADMIN_USER_LOG WHERE pk_num = #{value}
+</delete>
+
+
+  <select id="getAdminLogList" parameterType="BaseSearchVO" resultType="AdminLogVO">
+        SELECT * FROM (
+            SELECT 
+                @rownum := @rownum + 1 AS rnum, a.*
+            FROM 
+                ADMIN_USER_LOG a,<include refid="RowNumReset"/>
+                <include refid="AdminLogWhere"/>
+            ORDER BY 
+                pk_num DESC
+        ) AS T
+       <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+  </select>
+    
+  <sql id="AdminLogWhere">
+	        <where>
+	          <if test="q != null and q != ''">
+	            <choose>
+	                <when test="qw == '이름'">
+	                    AND 이름 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '액션'">
+	                    AND 액션 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '권한'">
+	                    AND 권한 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '위치'">
+	                    AND 위치 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <when test="qw == '내용'">
+	                    AND 내용 LIKE CONCAT('%', #{q}, '%')
+	                </when>
+	                <otherwise>
+	                    AND (
+	                        이름 LIKE CONCAT('%', #{q}, '%') 
+	                        OR 권한 LIKE CONCAT('%', #{q}, '%')
+	                        OR 액션 LIKE CONCAT('%', #{q}, '%')
+	                        OR 위치 LIKE CONCAT('%', #{q}, '%')
+	                        OR 내용 LIKE CONCAT('%', #{q}, '%')
+	                    )
+	                </otherwise>
+	            </choose>
+	            </if>
+	            
+	            <if test="gubun != null and gubun != ''">
+	            	AND 성공여부 = #{gubun}
+	            </if>          
+	        </where>   
+	</sql>
+
+
+<!-- 매인에 최근기록 -->
+<select id="getByAdminLog" parameterType = "BaseSearchVO" resultType="AdminLogVO">    
+    SELECT Loged.*
+	FROM (
+	    SELECT @rownum := @rownum + 1 AS rnum, a.* 
+	    FROM ADMIN_USER_LOG a,<include refid="RowNumReset"/>
+	    ORDER BY pk_num DESC
+	) AS Loged
+	<![CDATA[WHERE rnum <= 30]]>
+</select>
+<!-- 끝 -->
+
+<delete id="DeleteAdminLog">
+	DELETE FROM ADMIN_USER_LOG WHERE 액션 != '전체백업'
+</delete>
+
+ <select id="getAllAdminLogs" resultType="map">
+    SELECT 이름, 액션, 권한, 위치, 등록일, 내용, 성공여부 FROM ADMIN_USER_LOG ORDER BY pk_num
+</select>
+
+<select id="selectOneAdminLog" parameterType = "string" resultType="map">
+ 	SELECT pk_num as 일련번호,이름, 액션, 권한, 위치, 등록일, 내용, 성공여부 FROM ADMIN_USER_LOG WHERE pk_num = #{value} ORDER BY pk_num
+</select>
+
+
+
+</mapper>

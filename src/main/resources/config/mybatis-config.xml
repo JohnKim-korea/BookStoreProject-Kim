@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<settings>
+        <setting name="logImpl" value="SLF4J"/>
+    </settings>
+    
+     <typeAliases>
+        <package name="LibaryAdmin.admin.model"/>
+        <package name="LibaryAdmin.common.model"/> <!-- @Alias가 없는 VO는 소문자로 자동으로 별칭이 만들어짐 -->
+    </typeAliases>
+    
+    
+    <!-- 
+		MyBatis에서 resultType="map"으로 설정할 때, MySQL의 DATETIME 타입은 기본적으로 java.util.Date 타입으로 매핑됨
+		이 경우, java.time.LocalDateTime으로 자동 변환되지 않고 다음과 같은 문제점이 발생할 수 있음
+	 -->
+    <typeHandlers>
+	    <typeHandler javaType="java.time.LocalDateTime" handler="org.apache.ibatis.type.SqlTimestampTypeHandler"/> <!-- 이게 필요 -->
+	</typeHandlers>
+
+    
+</configuration>

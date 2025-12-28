@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="4.0"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee                  
+				        http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+
+	<!-- 현재 웹 어플리케이션에서 받아들여지는 모든 요청에 대해 appServlet이라는 이름으로 정의 되어있는 서블릿을 사용하겠다. -->
+	<servlet-mapping>
+		<servlet-name>appServlet</servlet-name>
+		<url-pattern>/</url-pattern>
+	</servlet-mapping>
+
+	<!-- 요청 정보를 분석해서 컨트롤러를 선택하는 서블릿을 지정한다. -->
+	<servlet>
+	    <servlet-name>appServlet</servlet-name>
+	    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+	    <init-param>
+	        <param-name>contextConfigLocation</param-name>
+	        <param-value>/WEB-INF/config/servlet-context.xml /WEB-INF/config/front-Interceptor.xml</param-value>
+	    </init-param>
+	    <load-on-startup>1</load-on-startup>
+	</servlet>
+	
+
+
+	<!-- Bean을 정의할 xml 파일을 지정한다. -->
+	<context-param>
+	    <param-name>contextConfigLocation</param-name>
+		 <param-value>
+	        /WEB-INF/config/root-context.xml
+	        /WEB-INF/config/spring-security.xml
+	    </param-value>
+	</context-param>
+
+
+	<!-- 리스너 설정 -->
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+
+	<!-- 파라미터 인코딩 필터설정 -->
+	<filter>
+		<filter-name>encodingFilter</filter-name> <!-- 필터의 이름을 정의 -->
+		<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class> <!-- Spring의 CharacterEncodingFilter 클래스 지정 -->
+		<init-param>
+			<param-name>encoding</param-name> <!-- 사용할 인코딩 지정 -->
+			<param-value>UTF-8</param-value> <!-- UTF-8로 설정 -->
+		</init-param>
+		<init-param>
+			<param-name>forceEncoding</param-name> <!-- 강제로 인코딩을 설정할지 여부 지정 -->
+			<param-value>true</param-value> <!-- true로 설정하여 강제 적용 -->
+		</init-param>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>encodingFilter</filter-name> <!-- 위에서 정의한 필터 이름과 일치 -->
+		<url-pattern>/*</url-pattern> <!-- 모든 URL 패턴에 필터를 적용 -->
+	</filter-mapping>
+	
+	<!-- 스프링 시큐리티 -->
+	<filter>
+	    <filter-name>springSecurityFilterChain</filter-name>
+	    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+	</filter>
+	
+	<filter-mapping>
+	    <filter-name>springSecurityFilterChain</filter-name>
+	    <url-pattern>/*</url-pattern>
+	</filter-mapping>
+	
+	
+	<session-config>
+	    <session-timeout>70</session-timeout> <!-- 세션 타임아웃을 70분으로 설정 -->
+	    <cookie-config>
+	        <name>LIBRARYADMIN</name> <!-- 단순히 세션을 식별하기위한 용도 -->
+	        <max-age>3600</max-age> <!-- 쿠키 만료 시간 (1시간) -->
+	    </cookie-config>
+	</session-config>
+	
+	 <jsp-config> <!-- 커스텀 테그 -->
+        <taglib>
+            <taglib-uri>/taglibs/mytagConfig.tld</taglib-uri>
+            <taglib-location>/WEB-INF/tld/mytagConfig.tld</taglib-location>
+        </taglib>
+    </jsp-config>
+
+</web-app>

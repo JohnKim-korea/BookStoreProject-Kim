@@ -1,0 +1,1727 @@
+@charset "UTF-8";
+
+/* 전체적인 바디 스타일 */
+body {
+    font-family: Arial, sans-serif; /* 기본 글꼴 */
+    margin: 0;
+    padding: 0;
+}
+
+/* 헤더 스타일 */
+.header {
+    background-color: #FF8172; /* 어두운 배경 색상 */
+    background: FF8172;
+    color: white; /* 텍스트 색상 */
+    padding: 10px 0; /* 상하 패딩 */
+    text-align: center; /* 중앙 정렬 */
+}
+
+/* 배너 스타일 */
+.banner {
+    background: url('배너_이미지_URL') no-repeat center center; /* 배너 이미지 */
+    background-size: cover; /* 이미지 크기 조절 */
+    height: 300px; /* 배너 높이 */
+    display: flex;
+    align-items: center; /* 수직 정렬 */
+    justify-content: center; /* 수평 정렬 */
+    color: white; /* 텍스트 색상 */
+    text-align: center; /* 중앙 정렬 */
+}
+
+.banner-content h1 {
+    font-size: 2.5rem; /* 배너 제목 크기 */
+    margin-bottom: 10px; /* 아래 여백 */
+}
+
+.banner-content p {
+    font-size: 1.2rem; /* 배너 설명 크기 */
+}
+
+/* 추천 도서 섹션 스타일 */
+.container {
+    margin: 20px auto; /* 상하 여백과 중앙 정렬 */
+}
+
+h2 {
+    font-size: 2rem; /* 제목 크기 */
+    margin-bottom: 20px; /* 아래 여백 */
+}
+
+/* 검색 바 스타일 */
+.input-group {
+    margin-top: 20px;
+}
+
+
+
+/* 메인 검색 스타일 */
+.mainSearch {
+    display: flex;
+    align-items: center;
+    min-width: 600px;
+    margin: auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* 셀렉트 박스 스타일 */
+.mainSearch select {
+    padding: 10px 15px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    border-right: none;
+    background-color: white;
+    border-radius: 4px 0 0 4px;  /* 왼쪽 끝만 둥글게 */
+    height:46px;
+}
+
+/* 검색 입력 필드 스타일 */
+.mainSearch input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-right: none;
+    background-color: white;
+}
+
+/* 검색 버튼 스타일 */
+.mainSearch button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;  /* 오른쪽 끝만 둥글게 */
+    transition: background-color 0.3s ease;
+    font-family: Arial, sans-serif;
+}
+
+.mainSearch button:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+
+/* 푸터 스타일 */
+.footer {
+    background-color: #FF8172; /* 어두운 배경 색상 */
+    color: white; /* 텍스트 색상 */
+    text-align: center; /* 중앙 정렬 */
+    padding: 10px 0; /* 상하 패딩 */
+    position: relative; /* 위치 속성 */
+    bottom: 0; /* 아래쪽 고정 */
+    width: 100%; /* 너비 100% */
+}
+
+.swiper-container {
+    height: 70px; 
+    overflow: hidden; /* 슬라이드된 부분만 보이도록 설정 */
+}
+
+/* 슬라이드가 활성화되었을 때 */
+.swiper-slide-active {
+    transform: scale(1.05); /* 활성화된 슬라이드 크기 확대 */
+    background: linear-gradient(135deg, #ffcc80 0%, #ffb74d 100%); /* 밝은 주황색 그라데이션 */
+}
+
+
+.slide-title  {
+	font-family: 'Roboto', cursive; /* 폰트 변경 */
+	font-size: 1.5rem; /* 폰트 크기 조정 */
+	color: #FF8339;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* 텍스트 그림자 추가 */
+	margin-bottom: 1rem; /* 아래 여백 추가 */
+	animation: fadeIn 0.8s ease-in-out; /* 페이드 인 애니메이션 추가 */
+}
+
+/* 애니메이션 정의 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px); /* 위에서 아래로 이동 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.swiper2-container {
+    /* width: 100%; */
+    max-width: 800px; /* 컨테이너 최대 너비 설정 */    
+    margin: 0 auto; /* 중앙 정렬 */
+    overflow: hidden; /* 슬라이드 영역을 넘는 나머지를 숨김 */
+}
+
+/* 첫 번째 swiper 슬라이드 스타일 */
+.swiper-container .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffcc80 0%, #ffb74d 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    font-size: 18px;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+/* 두 번째 swiper2 슬라이드 스타일 */
+.swiper2-container .swiper-slide {
+    flex: 1 0 auto;
+    width: 20%;
+    box-sizing: border-box;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-height: 500px; /* 필요에 따라 조정 */
+    font-size: 15px;
+    display: flex; /* Flexbox 사용 */
+    flex-direction: column; /* 세로 방향으로 배치 */
+}
+
+.card-body {
+    flex: 1; /* 카드 본문이 남은 공간을 차지하도록 설정 */
+    display: flex; /* Flexbox 사용 */
+    flex-direction: column; /* 세로 방향으로 배치 */
+}
+
+.card-title {
+    font-size: 1.25rem; /* 기본 제목 크기 */
+    white-space: nowrap; /* 줄바꿈 방지 */
+    text-align: left; /* 왼쪽 정렬 */
+    overflow: hidden; /* 넘치는 텍스트 숨김 */
+    text-overflow: ellipsis; /* 넘치는 텍스트가 잘릴 때 말줄임표(...) 표시 */
+}
+
+
+.card-text {
+    font-size: 0.875rem; /* 본문 크기 조정 */
+}
+
+
+/* 카드 스타일 */
+.card {
+    margin-bottom: 20px; /* 카드 간의 여백 */
+    height: auto; /* 카드 높이를 자동으로 조정 */
+    overflow: hidden; /* 카드 영역을 넘는 내용 숨김 */
+}
+
+.card img {
+    width: 100%; /* 부모 요소의 너비에 맞게 조정 */
+    height: 200px; /* 고정 높이 설정 */
+    object-fit: contain ; /* 이미지 비율 유지 */
+}
+
+.custom-btn {
+    font-size: 12px; /* 버튼 텍스트 크기 */
+    padding: 5px 10px; /* 버튼의 패딩 */
+}
+
+.no-notice {
+    font-weight: bold !important;
+    font-size: 50px !important; /* 크기를 원하는 대로 조절 가능 */
+    color: #3988e3 !important;     /* 색상도 변경 가능 */
+    text-align: center;
+}
+
+/* Flex 레이아웃 설정 */
+.board-section {
+    display: flex;
+    gap: 16px; /* 두 섹션 사이 간격 */
+    padding-bottom: 20px;
+}
+
+/* 자유게시판 넓이 설정 */
+.board-large {
+    border: 1px solid #ddd;
+    padding: 16px;
+    background-color: #f9f9f9;
+    width: 70%; /* 비율 조정 */
+}
+
+/* 공지사항 넓이 설정 */
+.board-small {
+    flex: 3; /* 30% 비율 */
+}
+
+/* 기본 스타일 */
+.board-1{
+    border: 1px solid #ddd;
+    padding: 16px;
+    background-color: #f9f9f9;
+}
+
+.board-2{
+    border: 1px solid #ddd;
+    padding: 16px;
+    background-color: #FFF839;
+}
+
+.board-header {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    border-bottom: 0.5px solid #666666;
+}
+
+
+.board-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.board-item {
+    padding: 8px 0;
+    border-bottom: 2px solid #666666;
+}
+
+.board-item:last-child {
+    border-bottom: none;
+}
+
+/* 공지사항 아이콘 스타일 */
+.board-header i {
+    color: #ff6347;
+    font-size: 20px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.board-main-content {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 16px;
+}
+
+.post {
+    width: 45%; /* 두 개의 포스트가 50%씩 차지하도록 조정 */
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.post-title {
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align:left !important;
+    text-overflow: ellipsis;
+}
+
+.post-body {
+    font-size: 1em;
+    color: #333;
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* 4줄로 제한 */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 생략 부호(...) 추가 */
+}
+
+
+
+/*자유게시판*/
+
+/* 검색 섹션 스타일 */
+.search-section {
+    background-color: #f0f0f0; /* 회색 배경 */
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.site-title {
+	/* margin-left:5%; */
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.search-bar {
+    margin-right: 25%;
+    display: flex;
+    align-items: center; /* 요소를 수직 가운데 정렬 */
+    gap: 10px; /* 요소 간의 간격 설정 */
+}
+
+.search-bar select {
+    width: 100px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 5px;
+    height: 40px; /* 높이를 통일 */
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 5px;
+    width: 650px;
+    height: 40px; /* 높이를 통일 */
+}
+
+.search-bar button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #ff6347;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    height: 40px; /* 높이를 통일 */
+}
+
+.search-bar input[type="checkbox"] {
+    margin-right: 5px;
+    transform: scale(1.2); /* 크기 확대 */
+    cursor: pointer;
+}
+/* 기본 레이아웃 */
+.container_sub {
+    display: flex;
+    margin-top: 20px; /* search-section과의 구분을 위한 여백 */
+}
+
+.container_login{
+	display: flex;
+    margin-top: 20px; /* search-section과의 구분을 위한 여백 */
+}
+
+.sidebar {
+    width: 20%;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #f5f5f5;
+}
+
+.sidebar-item {
+    margin: 10px 0;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    text-align: center;
+    cursor: pointer;
+}
+
+.main-content {
+    width: 80%;
+    padding: 20px;
+}
+
+.login-main-content {
+    width : 100%;
+    padding: 20px;
+}
+
+.sub-title {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.sub-title h2 {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.sub-title p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.Boards-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.content-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.content-summary, .content-body {
+    padding: 10px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+   	width:100%;
+}
+
+.note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    background-color: #eee;
+    font-size: 1.2em;
+    color: #999;
+    border: 1px solid #ddd;
+    margin-top: 20px;
+}
+
+.write-button {
+    background-color: #003366;
+    text-align: center;
+    padding: 10px;
+}
+
+.write-button button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #003366;
+    color: #fff;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.write-button button:hover {
+    background-color: #002244;
+}
+
+/* 레이어 스타일 */
+.confirmation-layer {
+    position: fixed; /* 화면 전체를 덮는 위치 */
+    top: 70%; /* 화면 세로 중앙 */
+    left: 90%; /* 화면 가로 중앙 */
+    transform: translate(-50%, -50%); /* 정중앙에 위치하도록 이동 */
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0); /* 배경을 투명하게 설정 */
+    display: none; /* 기본적으로 숨김 */
+    justify-content: center; /* 세로 중앙 정렬 */
+    align-items: center; /* 가로 중앙 정렬 */
+}
+
+
+/* 레이어 내용 */
+.confirmation-layer-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 레이어에 그림자 추가 */
+}
+
+/* 텍스트 스타일 (글씨를 검은색으로 설정) */
+.confirmation-layer-content p {
+    color: #000; /* 글씨 색을 검은색으로 */
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* 버튼 스타일 */
+.confirmation-layer button {
+    padding: 12px 24px;
+    margin: 10px 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* 확인 버튼이 하나인 레이어 (초록색) */
+.confirmation-layer #confirmButton {
+    background-color: #28a745; /* 초록색 */
+    color: white;
+}
+
+.confirmation-layer #confirmButton:hover {
+    background-color: #218838; /* 초록색 호버 효과 */
+}
+
+/* 확인과 취소 버튼이 있는 레이어 */
+.confirmation-layer #confirmButton2 {
+    background-color: #fd7e14; /* 주황색 */
+    color: white;
+}
+
+.confirmation-layer #confirmButton2:hover {
+    background-color: #e76e00; /* 주황색 호버 효과 */
+}
+
+/* 취소 버튼 (빨간색) */
+.confirmation-layer #cancelButton {
+    background-color: #dc3545; /* 빨간색 */
+    color: white;
+}
+
+.confirmation-layer #cancelButton:hover {
+    background-color: #c82333; /* 빨간색 호버 효과 */
+}
+
+/* 버튼들 간의 간격 */
+.confirmation-layer button + button {
+    margin-left: 10px;
+}
+
+
+.dropdown-menu{
+	left: -100px !important;
+}
+
+/* .active 클래스에 적용된 스타일 */
+.active {
+    background-color: #fd7e14; /* 배경색 */
+}
+
+/* .active 클래스가 적용된 a 태그에 적용할 스타일 */
+.active a {
+    color: white !important; /* 글자색을 흰색으로 */
+}
+
+
+.table-bordered {
+    border-collapse: collapse; /* 테이블 셀 경계가 겹치지 않도록 설정 */
+    width: 100%;
+}
+
+.table-bordered th, .table-bordered td {
+    border: 1px solid #e0e0e0; /* 기본 경계 색상 설정 */
+    padding: 8px; /* 셀 안에 여백을 추가 */
+    text-align: left; /* 텍스트 왼쪽 정렬 */
+}
+
+/* 헤더와 셀 경계선 제거 */
+.table-bordered th {
+    background-color: #ff6347; /* 헤더 셀 배경색 */
+    font-weight: bold; /* 헤더 텍스트를 굵게 설정 */
+    border-bottom: 0; /* 헤더의 아래쪽 경계선 제거 */
+    border-left: 0; /* 왼쪽 경계선 제거 */
+    border-right: 0; /* 오른쪽 경계선 제거 */
+    color: white; 
+}
+
+
+.table-bordered td {
+    border-top: 0; /* 셀의 위쪽 경계선 제거 */
+    border-bottom: 0; /* 셀의 아래쪽 경계선 제거 */
+    border-left: 0; /* 왼쪽 경계선 제거 */
+    border-right: 0; /* 오른쪽 경계선 제거 */
+}
+
+.table-bordered tr:nth-child(even) {
+    background-color: #fcfcfc; /* 짝수 행 배경색 */
+}
+
+.table-bordered tr:hover {
+    background-color: #f9f9f9; /* 마우스 오버 시 배경색 */
+}
+
+/*페이징*/
+.pagination {
+    display: flex; /* 요소들을 수평으로 배치 */
+    align-items: center; /* 세로 정렬 */
+    justify-content: flex-start; /* 왼쪽 정렬 */
+    gap: 10px; /* 요소들 사이 간격 */
+    font-size: 14px; /* 폰트 크기 */
+}
+
+.page-input {
+    width: 50px; /* 입력란의 너비 */
+    padding: 5px;
+    text-align: center; /* 텍스트 가운데 정렬 */
+    border: 1px solid #ccc; /* 테두리 */
+    border-radius: 4px; /* 둥근 모서리 */
+}
+
+.total-pages {
+    font-size: 16px; /* 페이지 수 글자 크기 */
+    padding: 5px;
+    color: #333; /* 색상 */
+}
+
+.prev-page{
+	padding: 6px 12px;
+    background-color: #f5c9a6; /* 버튼 배경색 */
+    color: white; /* 글자색 */
+    border: none; /* 테두리 없음 */
+    border-radius: 4px; /* 둥근 모서리 */
+    cursor: pointer; /* 클릭 가능 표시 */
+}
+
+.prev-page:hover {
+    background-color: #0056b3; /* 마우스 오버 시 배경색 */
+}
+
+.prev-page:disabled {
+    background-color: #ddd; /* 비활성화된 버튼 배경색 */
+    cursor: not-allowed; /* 비활성화된 표시 */
+}
+
+.next-page {
+    padding: 6px 12px;
+    background-color: #f5c9a6; /* 버튼 배경색 */
+    color: white; /* 글자색 */
+    border: none; /* 테두리 없음 */
+    border-radius: 4px; /* 둥근 모서리 */
+    cursor: pointer; /* 클릭 가능 표시 */
+}
+
+.next-page:hover {
+    background-color: #0056b3; /* 마우스 오버 시 배경색 */
+}
+
+.next-page:disabled {
+    background-color: #ddd; /* 비활성화된 버튼 배경색 */
+    cursor: not-allowed; /* 비활성화된 표시 */
+}
+
+/* 서브 서치바 */
+.search-bar_sub {
+    display: flex;
+    align-items: center; /* 세로 정렬 */
+    justify-content: space-between; /* 자식 요소들 사이에 공간을 두고 양 끝으로 정렬 */
+    width: 100%;
+}
+
+.search_result {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    background-color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    border: 1px solid #ddd;
+}
+
+.search_swr {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;        /* 텍스트가 한 줄로 표시되게 함 */
+    overflow: hidden;           /* 넘치는 텍스트 숨기기 */
+    text-overflow: ellipsis;    /* 넘치는 텍스트를 '...'로 표시 */
+}
+
+
+
+.search-controls {
+    display: flex;
+    align-items: center;
+}
+
+.search-controls select {
+    width: 100px;
+    height: 43px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+.search-controls input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 5px;
+    width: 400px;
+}
+
+.search-controls button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #ff6347;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+
+/* 게시판 상세보기*/
+/* 제목 */
+.board-title1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* 게시판 세부 정보 */
+.board-detail {
+    margin-bottom: 20px;
+}
+
+/* 게시판 정보 (작성자, 작성일 등) */
+.board-info {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.board-info span {
+    margin-right: 15px;
+}
+
+.board-id, .board-date, .board-views {
+    display: inline-block;
+}
+
+.board-id {
+    font-weight: bold;
+}
+
+.board-content {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-top: 20px;
+}
+
+/* 모바일 화면에 대한 반응형 디자인 */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 15px;
+    }
+    
+    .Boards-content {
+        padding: 15px;
+    }
+    
+    .board-info {
+        font-size: 12px;
+    }
+    
+    .board-content {
+        font-size: 14px;
+    }
+}
+
+
+/* custom-button 클래스로 버튼 스타일링 */
+.custom-button {
+    display: inline-block; /* 버튼처럼 보이도록 inline-block 설정 */
+    padding: 10px 20px; /* 충분한 여백 */
+    background-color: #ffffff; /* 하얀색 배경 */
+    color: #333333; /* 어두운 글자색 */
+    text-align: center; /* 텍스트 중앙 정렬 */
+    text-decoration: none; /* 기본 링크 스타일(밑줄) 제거 */
+    border: 2px solid #ddd; /* 테두리 색상 설정 */
+    border-radius: 5px; /* 둥근 모서리 */
+    font-weight: bold; /* 글씨 두껍게 */
+    transition: background-color 0.3s, transform 0.2s, color 0.3s; /* 부드러운 색상 전환 효과 */
+}
+
+.custom-button a{
+	color: #333333;
+}
+
+
+/* 클릭 시 버튼 효과 */
+.custom-button:active {
+    transform: scale(1); /* 클릭 시 크기 원상복귀 */
+}
+
+.plus {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/*자료현황*/
+
+/* 표 스타일 */
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 16px;
+    font-family: Arial, sans-serif; /* 세련된 폰트 적용 */
+}
+
+/* 테두리 및 셀 간격 */
+.table-custom th, .table-custom td {
+    padding: 10px 15px; /* 가로 여백 추가 */
+    border: 1px solid #ff7f50; /* 부드러운 주황색 테두리 */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* 헤더 스타일 */
+.table-custom th {
+    background-color: #ff7f50; /* 주황색 배경 */
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px; /* 헤더 글자 크기 확대 */
+    letter-spacing: 0.5px; /* 글자 간격 추가 */
+}
+
+/* 행 강조 효과 */
+.table-custom tr:hover {
+    background-color: #fff2e6; /* 행 선택 시 연한 주황색 강조 */
+    transition: background-color 0.3s ease; /* 부드러운 전환 효과 */
+}
+
+/* 데이터 셀 텍스트 스타일 */
+.table-custom td {
+    color: #333333; /* 짙은 회색 텍스트 */
+    font-weight: 500; /* 약간의 볼드 효과 */
+}
+
+
+.stat-total {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #4aa8d8;
+}
+
+.stat{
+    color: #FF8172; /* Orange color for total count */
+}
+
+/* 검색 사이드 바*/
+/* 검색 사이드 바 */
+.search-sidebar {
+    width: 250px;
+    padding: 15px;
+    background-color: #FFA976; /* 밝은 주황색 */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.search-sidebar-title {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: white; /* 흰색 텍스트 */
+}
+
+.search-sidebar-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.search-sub-title {
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: white; /* 부드러운 노란색 */
+}
+
+.search-list-group-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    background-color: #ffeb99; 
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #807872;
+}
+
+.search-list-group-item:hover {
+    background-color: #ffe6b3; /* 부드러운 주황색 호버 효과 */
+    color: #d67a2b; /* 짙은 주황색 */
+}
+
+.search-form-check-input {
+    margin-right: 10px;
+}
+
+
+/* 검색 리스트 */
+
+.list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s ease;
+}
+
+.list-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* 이미지 섹션 스타일 */
+.list-item .image-section img {
+    width: 100%;
+    height: auto;
+    max-width: 80px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* 텍스트 섹션 스타일 */
+.list-item .text-section {
+    flex-grow: 1;
+     margin-left: -20px;
+}
+
+.list-item .text-section h5 {
+    font-size: 1.4em;
+    margin: 0;
+    color: #333;
+    font-weight: bold;
+    
+}
+
+
+.list-item .text-section h5 span{
+    font-size: 0.6em;
+    margin-left: 20px;
+    color: black;
+    font-weight: normal !important;
+    
+}
+
+.list-item .text-section p {
+    font-size: 1.2em;
+    color: #666;
+    margin-top: 5px;
+    display: -webkit-box;           
+    -webkit-line-clamp: 2;        
+    -webkit-box-orient: vertical; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;         
+}
+
+
+/* 버튼 섹션 스타일 */
+.list-item .button-section {
+    margin-left: auto;
+}
+
+.list-item .button-section button {
+    padding: 8px 15px;
+    font-size: 0.9em;
+    background-color: #FFA976;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.list-item .button-section button:hover {
+    background-color: #ff8a50;
+}
+
+
+/* 모달 창의 CSS 스타일 */
+#bookModal .modal-body {
+    text-align: left; /* 텍스트 정렬을 왼쪽으로 */
+    font-family: Arial, sans-serif; /* 텍스트 폰트 설정 */
+}
+
+#bookModal .modal-body img {	
+    max-width: 60%; /* 이미지 크기를 모달 너비에 맞추기 */
+    border-radius: 5px; /* 이미지 모서리 둥글게 */
+    margin-bottom: 15px;
+}
+
+#bookModal .modal-body h5 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#bookModal .modal-body p {
+    font-size: 1rem;
+    color: #555;
+}
+
+#bookModal .modal-footer button {
+    background-color: #6c757d; /* 닫기 버튼 색상 설정 */
+    color: white;
+}
+
+/* 구분 */
+.modal-body p strong {
+    font-weight: bold;
+    color: #333;
+}
+.modal-body p span {
+	margin : 10px;
+    color: #555;
+}
+
+
+/* 구매 뷰 모달 */
+#purChaseLabel {
+    text-align: center;
+    color: #4A4A4A; /* 더 부드러운 회색 */
+    font-size: 1.8rem; /* 제목 크기 키움 */
+    font-weight: bold;
+    padding: 1rem 0; /* 위 아래 여백 추가 */
+    background-color: #f8f9fa; /* 밝은 배경 색상 */
+    border-radius: 0.3rem; /* 둥근 모서리 */
+}
+
+/* 모달 내용 스타일 */
+#purChaseModal .modal-body {
+    padding: 2rem; /* 여백 늘리기 */
+    background-color: #ffffff; /* 밝은 배경 */
+    border-radius: 0.5rem;
+}
+
+/* 책 제목 및 수량을 한 줄로 배치 */
+#purChaseModal .modal-body .form-group {
+    display: flex;
+    align-items: center; /* 세로 중앙 정렬 */
+    justify-content: flex-start; /* 왼쪽 정렬 */
+}
+
+#purChaseModal .modal-body .form-group label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0; /* 라벨과 입력란의 여백 제거 */
+    margin-right: 1rem; /* 라벨과 다른 요소 간의 여백 추가 */
+}
+
+#purChaseModal .modal-body .form-group p.book-title-text {
+    font-size: 1.6rem;
+    color: black;
+    font-weight: bold;
+    margin: 0;
+    margin-right: 1rem; /* 책 제목과 수량 입력란 사이 여백 */
+}
+
+#purChaseModal .modal-body .form-group span {
+	font-size: 1.6rem;
+    color: black;
+    font-weight: bold;
+    margin-left: 5px;
+}	
+
+#purChaseModal .modal-body .form-control.quantity {
+    width: auto;
+    max-width: 80px; /* 수량 입력란 크기 제한 */
+    padding: 0.75rem;
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+    transition: border 0.3s ease-in-out;
+}
+
+#purChaseModal .modal-body .form-control.quantity:focus {
+    border-color: #007bff;
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* 모달 하단 버튼 정렬 */
+#purChaseModal .modal-footer {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0;
+    background-color: #f8f9fa;
+    border-top: 1px solid #ddd;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+/* 버튼 스타일 */
+#purChaseModal .btn {
+    font-size: 1.1rem; /* 글자 크기 키움 */
+    padding: 0.8rem 1.5rem; /* 여백 키움 */
+    margin: 0 1rem;
+    border-radius: 0.5rem; /* 둥근 모서리 */
+    transition: background-color 0.3s ease;
+}
+
+#purChaseModal .btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+#purChaseModal .btn-primary:hover {
+    background-color: #0056b3; /* 마우스 오버 시 더 어두운 파란색 */
+}
+
+#purChaseModal .btn-secondary {
+    background-color: #6c757d;
+    border: none;
+}
+
+#purChaseModal .btn-secondary:hover {
+    background-color: #5a6268; /* 마우스 오버 시 더 어두운 회색 */
+}
+
+/* 버튼 크기 및 마진 조정 */
+#purChaseModal .modal-footer .btn {
+    min-width: 150px;
+}
+
+/* 모달 상단과 하단 여백 추가 */
+#purChaseModal .modal-content {
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 장바구니 */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* 각 요소 간의 간격 */
+    justify-content: flex-start; /* 정렬 방식 */
+}
+
+/* 수량 입력 필드 스타일 */
+.cart-item .quantity-input {
+    width: 60px; /* 조금 더 넓은 너비 */
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc; /* 기본 테두리 */
+    border-radius: 4px; /* 모서리 둥글게 */
+    text-align: center; /* 숫자 가운데 정렬 */
+}
+
+/* 구매 버튼 및 삭제 버튼 공통 스타일 */
+.cart-item .purchase-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* 색상 변화 애니메이션 */
+}
+
+/* 구매 버튼 기본 (남색) */
+.cart-item .purchase-btn-buy {
+    background-color: #001f3f; /* 기본 남색 */
+    color: #fff;
+}
+
+.cart-item .purchase-btn-kakaoPay {
+    background-color: #F9E000; /* 카카오페이 노란색 */
+    color: black; /* 카카오페이 로고에 맞게 검정색 텍스트 */
+}
+
+.cart-item .purchase-btn-refund {
+    background-color: #FFA976; 
+    color: #fff;
+}
+
+.cart-item .purchase-btn-naverPay {
+    background-color: #03C75A; /* 네이버페이 초록색 */
+    color: white; /* 네이버페이 로고에 맞게 흰색 텍스트 */
+}
+
+
+
+.cart-item .purchase-btn-finish {
+    background-color: #0067a3; /* 기본 밝은파란색 */
+    color: #fff;
+}
+
+.cart-item .purchase-btn-buy:hover {
+    background-color: #001a35; /* 호버 시 더 어두운 남색 */
+}
+
+/* 삭제 버튼 스타일 (빨간색) */
+.cart-item .purchase-btn-delete {
+    background-color: #dc3545; /* 기본 빨간색 */
+    color: #fff;
+}
+
+.cart-item .purchase-btn-delete:hover {
+    background-color: #a71d2a; /* 호버 시 더 어두운 빨간색 */
+}
+
+/* 반응형: 좁은 화면에서 아이템 정렬 */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column; /* 수직 정렬 */
+        gap: 5px; /* 간격 조정 */
+        align-items: flex-start;
+    }
+
+    .cart-item .quantity-input,
+    .cart-item .purchase-btn {
+        width: 100%; /* 가로 크기를 100%로 확장 */
+    }
+}
+
+/* pay */
+
+.pay-content {
+    width: 80%;
+    max-width: 900px;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 126px auto;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pay-h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* 결제 상태 스타일 */
+.payment-status {
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.status-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+    display: inline-block;
+}
+
+.success-icon {
+    background-color: #28a745;
+    background-image: url('success-icon.svg');  /* Add icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.fail-icon {
+    background-color: #dc3545;
+    background-image: url('fail-icon.svg');  /* Add icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.cancel-icon {
+    background-color: yellow;
+    background-image: url('cancel-icon.svg');  /* Add icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.refund-icon {
+    background-color: #FFA976;
+    background-image: url('success-icon.svg');  /* Add icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.unknown-icon {
+    background-color: #17a2b8;
+    background-image: url('unknown-icon.svg');  /* Add icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.pay-h3 {
+    font-size: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* 메시지 텍스트 */
+.status-message {
+    font-size: 16px;
+    color: #555;
+}
+
+.status-detail {
+    font-size: 14px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.error-detail {
+    font-size: 14px;
+    color: #dc3545;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* 결제 버튼 스타일 */
+.paybtn-container {
+    margin-top: 30px;
+}
+
+.paybtn {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.paybtn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.paybtn:active {
+    background-color: #003d8f;
+    transform: translateY(2px);
+}
+
+
+/*로그인*/
+
+.login-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px; /* 고정 높이 */
+    background-color: #f9f9f9; /* 배경색 (선택사항) */
+    padding: 20px;
+    border-radius: 8px; /* 모서리를 둥글게 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 약간의 그림자 */   
+}
+
+.kakao-btn,
+.naver-btn {
+    width: 400px; /* 부모 요소 크기의 70% */  
+    height: 50px; /* 고정 높이 */
+}
+
+.kakao-login,
+.naver-login {
+    margin-bottom: 20px; /* 버튼들 사이 간격 */
+}
+
+
+.kakao-login {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.kakao-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fee500;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;    
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.kakao-btn:hover {
+    background-color: #ffeb3b;
+}
+
+.kakao-logo {
+    height: 24px;
+    margin-right: 10px;
+}
+
+
+.naver-login {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.naver-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #03c75a;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.naver-btn:hover {
+    background-color: #02b455;
+}
+
+.naver-logo {
+    height: 24px;
+    margin-right: 10px;
+}
+
+
+/*회원등록 페이지 */
+.regist-main-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 500px;
+}
+
+.regist-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.regist-form-group {
+    margin-bottom: 15px;
+}
+
+.regist-label {
+	margin-top: 8px;
+    font-weight: bold;
+}
+
+.regist-required {
+    color: red;
+}
+
+.regist-input {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.regist-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.custom-dropdown {
+    background-color: #f8f9fa; /* 연한 회색 배경 */
+    border: 1px solid rgb(221, 153, 31); /* 테두리 */
+    border-radius: 8px; /* 둥근 모서리 */
+    padding: 8px 0; /* 위아래 간격 추가 */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* 드롭다운에 그림자 추가 */
+}
+
+.custom-dropdown .dropdown-item {
+    color: #333; /* 기본 텍스트 색상 */
+    padding: 10px 20px; /* 메뉴 항목의 여백 */
+    transition: background-color 0.3s ease, color 0.3s ease; /* 부드러운 전환 효과 */
+}
+
+.custom-dropdown .dropdown-item:hover {
+    background-color: #FF8172;
+    color: white; /* 호버 시 텍스트 색상 */
+}
+
+.custom-dropdown .dropdown-divider {
+    margin: 8px 0; /* 구분선의 여백 */
+    border-color: #ddd; /* 구분선 색상 */
+}
+
+.custom-dropdown .logout-item {
+    font-weight: bold; /* 로그아웃은 강조 */
+    color: #dc3545; /* 빨간 텍스트 */
+}
+
+.custom-dropdown .logout-item:hover {
+    background-color: #f8d7da; /* 빨간 배경 */
+    color: #721c24; /* 어두운 빨간 텍스트 */
+}
+
+.inquiryNote {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    width: 100%;
+    background-color: #f9f9f9;
+    font-size: 1.0em;
+    color: black;
+    border: 1px solid #ddd;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#file {
+    display: none; /* 기본 파일 선택 버튼 숨김 */
+}
+
+.inquiry-file-upload {
+    display: inline-block;
+    padding: 10px 15px;
+    font-size: 16px;
+    color: #537dcf;
+    border: 1px solid #537dcf;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.custom-file-upload:hover {
+    background-color: #0056b3; /* 더 어두운 파란색 */
+    border-color: #0056b3;
+}
+
+.custom-file-upload:active {
+    background-color: #004085; /* 클릭 시 더 어두운 효과 */
+    border-color: #003768;
+}
+
+.file-name {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #537dcf; /* 회색 텍스트 */
+    font-style: italic;
+}
+
+.Xbutton {
+    font-size: 10px; /* 크기 설정 */
+    background-color: #537dcf; /* 배경색 */
+    color: white; /* 텍스트 색상 */
+    border-radius: 20px; /* 둥근 모서리 */
+    border: none; /* 테두리 제거 */
+    outline: none; /* 포커스 시 테두리 제거 */
+    cursor: pointer; /* 클릭 가능한 포인터 */
+    margin-left:5px;
+}
+
+
+/* 수정 버튼: 진한 네이비색 */
+.modify-btn {
+    background-color: #001f4d; /* 진한 네이비색 */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.modify-btn:hover {
+    background-color: #003366; /* 약간 밝은 네이비색 */
+    color: white;
+}
+
+/* 삭제 버튼: 밝은 빨간색 */
+.delete-btn {
+    background-color: #ff6666; /* 밝은 빨간색 */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #ff4d4d; /* 더 밝은 빨간색 */
+    color: white;
+}
+
+.board-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+ .answer-box {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        background-color: #f9f9f9;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .answer-box strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+  .answer-text {
+        color: #555;
+        line-height: 1.5;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+
+.tooltip {
+    background-color: #f5f5f5 !important; /* 툴팁 배경색 */
+    color: #333 !important;               /* 툴팁 텍스트 색 */
+    border: 1px solid #ccc !important;    /* 테두리 추가 */
+    border-radius: 8px !important;        /* 둥근 모서리 */
+    font-size: 14px !important;           /* 폰트 크기 */
+    width: 400px !important;              /* 툴팁의 너비 설정 */
+    max-width: 400px !important;          /* 화면 크기에 맞춰 최대 너비 제한 */
+}
+
+.tooltip .tooltip-inner {
+    background-color: #d3d3d3 !important; /* 툴팁 배경색 */
+    color: black !important;               /* 툴팁 텍스트 색 */
+    font-size: 16px !important;           /* 글자 크기 조정 */
+    text-align:left !important;
+    border-radius: 8px !important;        /* 둥근 모서리 */
+    padding: 10px !important;             /* 패딩 추가 */
+    width: auto !important;               /* 너비 자동 조정 */
+    max-width: 100% !important;           /* 최대 너비 100%로 설정 */
+    word-wrap: break-word !important;     /* 긴 텍스트 자동 줄 바꿈 */
+    overflow-wrap: break-word !important; /* 긴 텍스트 잘림 방지 */
+}
+
+
+
+.tooltip-arrow {
+    color: #f5f5f5 !important; /* 화살표 색 변경 */
+}
+
+

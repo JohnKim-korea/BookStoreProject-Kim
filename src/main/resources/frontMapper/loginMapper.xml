@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.front.depository.LoginInterface">
+<sql id="RowNumReset">(SELECT @rownum := 0) r</sql>
+
+<insert id="RegistMember" parameterType="MemberVO">
+    INSERT INTO MEMBER (
+        USER_ID,
+        NAME,
+        ADDRESS,
+        NICKNAME,
+        EMAIL,
+        BIRTH,
+        GENDER,
+        전화번호,
+        로그인,
+        등록일,
+        수정일
+    ) VALUES (
+        #{USER_ID},
+        #{NAME},
+        #{ADDRESS},
+        #{NICKNAME},
+        #{EMAIL},
+        #{BIRTH},
+        #{GENDER},
+        #{전화번호},
+        #{로그인},
+        NOW(),
+        NOW()
+    )
+</insert>
+
+<select id="SelectOneMember" parameterType="string" resultType="MemberVO">
+	SELECT * FROM MEMBER WHERE USER_ID = #{value}
+</select>
+
+<update id="UpdateMember" parameterType="MemberVO">
+	UPDATE MEMBER SET 
+		NICKNAME = #{NICKNAME},
+		ADDRESS	= #{ADDRESS}
+	WHERE USER_ID = #{USER_ID}
+</update>
+
+<delete id="DeleteMember" parameterType="string">
+	DELETE FROM MEMBER WHERE USER_ID = #{value}
+</delete>
+
+<select id="checkPurReceipt" parameterType="string" resultType="boolean">
+	SELECT 
+	CASE 
+	WHEN EXISTS (
+	    SELECT 1 
+	    FROM 구매내역 
+	    WHERE USER_ID = #{value} 
+	      AND RECEIPT IN ('N','P','Y')
+	) THEN 1
+	ELSE 0
+	END AS result;
+</select>
+
+<delete id="DeletePurChase" parameterType="string">
+	DELETE FROM 구매내역 WHERE USER_ID = #{value}
+</delete>
+
+<delete id="DeleteInquire" parameterType="string">
+	DELETE FROM INQUIRY WHERE USER_ID = #{value}
+</delete>
+
+<delete id="DeleteFreeBoard" parameterType="string">
+	DELETE FROM 자유게시판 WHERE 아이디 = #{value}
+</delete>
+
+<select id="InquireImgList" parameterType = "string" resultType="string">
+	select IMGNAME from INQUIRY where USER_ID = #{value}
+</select>
+
+<select id="FreeBoardImgList" parameterType="string" resultType="string">
+	select 멀티미디어 from 자유게시판 where 아이디 = #{value}
+</select>
+
+</mapper>

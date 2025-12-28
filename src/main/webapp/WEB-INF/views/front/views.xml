@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+    "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+    "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+<tiles-definitions>
+	
+	 <!-- 무조건 adminView.xml이랑 이름이 중복이면 안됨 -->
+	<definition name="layout_front" template="/WEB-INF/views/front/layouts/layout.jsp">
+        <put-attribute name="head" value="/WEB-INF/views/front/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/front/layouts/header.jsp" />
+        <put-attribute name="content" value="" />        
+        <put-attribute name="footer" value="/WEB-INF/views/front/layouts/footer.jsp" />
+    </definition>
+    
+   <definition name="layout_front_pop" template="/WEB-INF/views/front/layouts/layout_pop.jsp"> 
+        <put-attribute name="head" value="/WEB-INF/views/front/layouts/head.jsp" />
+    </definition>
+    
+    
+    <definition name="layout_sub_front" template="/WEB-INF/views/front/layouts/layout_sub.jsp">
+        <put-attribute name="head" value="/WEB-INF/views/front/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/front/layouts/header.jsp" />
+        <put-attribute name="content" value="" />        
+        <put-attribute name="footer" value="/WEB-INF/views/front/layouts/footer.jsp" />
+    </definition>
+    
+    
+    <definition name="layout_sub_search" template="/WEB-INF/views/front/layouts/layout_search.jsp">
+        <put-attribute name="head" value="/WEB-INF/views/front/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/front/layouts/header.jsp" />
+        <put-attribute name="content" value="" />        
+        <put-attribute name="footer" value="/WEB-INF/views/front/layouts/footer.jsp" />
+    </definition>
+    
+    <definition name="layout_front_login" template="/WEB-INF/views/front/layouts/layout_login.jsp">
+      	<put-attribute name="head" value="/WEB-INF/views/front/layouts/head.jsp" />
+        <put-attribute name="header" value="/WEB-INF/views/front/layouts/header.jsp" />
+        <put-attribute name="content" value="" />        
+        <put-attribute name="footer" value="/WEB-INF/views/front/layouts/footer.jsp" />
+    </definition>
+
+  <definition name="front.home" extends="layout_front">
+    	<put-attribute name="title" value="도서 판매 사이트" />
+        <put-attribute name="content" value="/WEB-INF/views/front/main.jsp" />
+  </definition>
+  
+   <definition name="front.freeBoardWrite" extends="layout_sub_front">
+    	<put-attribute name="title" value="자유게시판_작성" />
+        <put-attribute name="content" value="/WEB-INF/views/front/freeBoard/freeBoardWrite.jsp" />
+  </definition>
+  
+  <definition name="front.freeBoardView" extends="layout_sub_front">
+  		<put-attribute name="title" value="자유게시판_상세보기" />
+        <put-attribute name="content" value="/WEB-INF/views/front/freeBoard/freeBoardView.jsp" />
+  </definition>
+
+  <definition name="front.freeBoardList" extends="layout_sub_front">
+    	<put-attribute name="title" value="자유게시판_리스트" />
+        <put-attribute name="content" value="/WEB-INF/views/front/freeBoard/freeBoardList.jsp" />
+  </definition>
+  
+  <definition name="front.StoreStat" extends = "layout_sub_front">
+  		<put-attribute name="title" value="자료현황(표)" />
+        <put-attribute name="content" value="/WEB-INF/views/front/stat/storeStat.jsp" />
+  </definition>
+  
+   <definition name="front.noticeView" extends="layout_sub_front">
+  		<put-attribute name="title" value="공지사항_상세보기" />
+        <put-attribute name="content" value="/WEB-INF/views/front/notice/noticeView.jsp" />
+  </definition>
+
+  <definition name="front.noticeList" extends="layout_sub_front">
+    	<put-attribute name="title" value="공지사항_리스트" />
+        <put-attribute name="content" value="/WEB-INF/views/front/notice/noticeList.jsp" />
+  </definition>
+  
+  <!-- 도서목록 -->
+   <definition name="front.BookList" extends = "layout_sub_search">
+  		<put-attribute name="title" value="도서목록" />
+        <put-attribute name="content" value="/WEB-INF/views/front/book/bookList.jsp" />
+  </definition>
+  
+  <!-- 장바구니 페이지 -->
+   <definition name="front.CartList" extends = "layout_sub_front">
+  		<put-attribute name="title" value="장바구니" />
+        <put-attribute name="content" value="/WEB-INF/views/front/book/CartList.jsp" />
+  </definition>
+  
+  <!-- 구매내역 -->
+   <definition name="front.purChaseList" extends = "layout_sub_front">
+  		<put-attribute name="title" value="구매내역" />
+        <put-attribute name="content" value="/WEB-INF/views/front/store/PurChaseList.jsp" />
+  </definition>
+  
+  <!-- 결제 확인 창 -->
+   <definition name="front.payment" extends = "layout_front_pop">
+  		<put-attribute name="title" value="결제페이지" />
+        <put-attribute name="content" value="/WEB-INF/views/front/store/paymentApproval.jsp" />
+  </definition>
+  
+  <!-- 로그인창 -->
+   <definition name="front.loginInfo" extends = "layout_front_login">
+  		<put-attribute name="title" value="로그인페이지" />
+        <put-attribute name="content" value="/WEB-INF/views/front/login/loginInfo.jsp" />
+  </definition>
+  
+  <!-- 회원가입 -->
+   <definition name="front.regist" extends = "layout_front_login">
+  		<put-attribute name="title" value="회원가입페이지" />
+        <put-attribute name="content" value="/WEB-INF/views/front/login/registPage.jsp" />
+  </definition>
+  
+  <!-- 마이페이지  -->
+   <definition name="front.myPage" extends = "layout_sub_front">
+  		<put-attribute name="title" value="마이페이지" />
+        <put-attribute name="content" value="/WEB-INF/views/front/mypage/myPage.jsp" />
+  </definition>
+  
+   <definition name="front.myPageFreeBoardView" extends="layout_sub_front">
+  		<put-attribute name="title" value="나의자유게시판_상세보기" />
+        <put-attribute name="content" value="/WEB-INF/views/front/freeBoard/myPageFreeBoardView.jsp" />
+  </definition>
+
+  <definition name="front.myPageFreeBoardList" extends="layout_sub_front">
+    	<put-attribute name="title" value="나의자유게시판_리스트" />
+        <put-attribute name="content" value="/WEB-INF/views/front/freeBoard/myPageFreeBoardList.jsp" />
+  </definition>
+  
+  <!-- 1:1문의하기 -->
+  <definition name="front.InquiryList" extends="layout_sub_front">
+  		<put-attribute name="title" value="1:1문의리스트" />
+        <put-attribute name="content" value="/WEB-INF/views/front/store/InquiryList.jsp" />
+  </definition>
+  
+   <definition name="front.InquiryWrite" extends="layout_sub_front">
+  		<put-attribute name="title" value="1:1문의작성" />
+        <put-attribute name="content" value="/WEB-INF/views/front/store/InquiryWrite.jsp" />
+  </definition>
+  
+  <definition name="front.InquiryView" extends="layout_sub_front">
+  		<put-attribute name="title" value="1:1문의 상세보기" />
+        <put-attribute name="content" value="/WEB-INF/views/front/store/InquiryView.jsp" />
+  </definition>
+  
+
+</tiles-definitions>    

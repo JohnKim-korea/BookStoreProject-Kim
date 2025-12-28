@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "LibaryAdmin.front.depository.BookInterface">
+
+<sql id="RowNumReset">(SELECT @rownum := 0) r</sql> <!-- mysql 은 페이징 때문에 어쩔수없음 -->
+
+<select id="totalCountByFrontBooks" parameterType="BaseSearchVO" resultType="int">
+	select count(*) from BOOKS <!-- <include refid="FrontBooksWhere"/> -->
+	 <if test="swr">
+        <include refid="FrontBookSWR" />
+    </if>
+    <if test="!swr">
+        <include refid="FrontBooksWhere" />
+    </if>
+</select>
+
+<select id="getFrontBookList" parameterType="BaseSearchVO" resultType="BooksVO">
+    SELECT * FROM (
+        SELECT 
+            @rownum := @rownum + 1 AS rnum, a.*
+        FROM 
+            BOOKS a,<include refid="RowNumReset"/>            
+            <if test="swr">
+		        <include refid="FrontBookSWR" />
+		    </if>
+		    <if test="!swr">
+		        <include refid="FrontBooksWhere" />
+		    </if>
+            <!-- <include refid="FrontBooksWhere"/> -->
+        ORDER BY 
+            BOOK_ID DESC 
+    ) AS T
+    <![CDATA[ WHERE T.rnum >= #{startRow} AND T.rnum <= #{endRow}]]>
+</select>
+
+
+<select id="getFrontGubunList" resultType="string">
+	select gubun from BOOKS group by gubun
+</select>
+
+<select id="getFrontGubun2List" parameterType="BaseSearchVO" resultType="string">
+    select coalesce(nullif(gubun2,''), '미정') as gubun2 
+    from BOOKS 
+    where gubun = #{gubun} 
+    group by coalesce(nullif(gubun2,''), '미정')
+</select>
+
+<select id="getFrontGubun3List" parameterType="BaseSearchVO" resultType="string">
+    select coalesce(nullif(gubun3,''), '미정') as gubun3 
+    from BOOKS 
+    where gubun = #{gubun} 
+    and gubun2 = case when #{gubun2} = '미정' then '' else #{gubun2} end 
+    group by coalesce(nullif(gubun3,''), '미정')
+</select>
+
+<select id = "selectOneByBook" parameterType="string" resultType="BooksVO">
+	select * from BOOKS where BOOK_ID = #{value}
+</select>
+
+<sql id="FrontBooksWhere">
+    <where>
+        <if test="q != null and q != ''">
+            <choose>
+                <when test="qw == 'TITLE'">
+                    AND TITLE LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'AUTHOR'">
+                    AND AUTHOR LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'PUBLISHER'">
+                    AND PUBLISHER LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'ISBN'">
+                    AND ISBN LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <when test="qw == 'DESCRIPTION'">
+                    AND DESCRIPTION LIKE CONCAT('%', #{q}, '%')
+                </when>
+                <otherwise>
+                    AND (
+                        TITLE LIKE CONCAT('%', #{q}, '%') 
+                        OR AUTHOR LIKE CONCAT('%', #{q}, '%')
+                        OR PUBLISHER LIKE CONCAT('%', #{q}, '%')
+                        OR ISBN LIKE CONCAT('%', #{q}, '%')
+                        OR DESCRIPTION LIKE CONCAT('%', #{q}, '%')
+                    )
+                </otherwise>
+            </choose>
+        </if>
+         <if test="gubun != null and gubun != ''">
+            AND GUBUN = #{gubun}
+        </if>
+        <if test="gubun2 != null and gubun2 != ''">
+        	<choose>
+        		<when test="gubun2 != null and gubun2 == '미정'">
+        			AND (GUBUN2 = '' OR GUBUN2 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN2 = #{gubun2}
+        		</otherwise>
+        	</choose>
+        </if>
+        <if test="gubun3 != null and gubun3 != ''">
+            <choose>
+        		<when test="gubun3 != null and gubun3 == '미정'">
+        			AND (GUBUN3 = '' OR GUBUN3 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN3 = #{gubun3}
+        		</otherwise>
+        	</choose>
+        </if>    
+        AND 수량 > 0
+        <if test="gubun4 != null and gubun4 != ''">
+        	AND BOOK_ID IN(${gubun4})
+        </if>
+    </where>
+</sql>
+
+
+<sql id="FrontBookSWR">
+    <where>
+        <if test="q != null and q != ''">
+          	(${searchQuery})
+        </if>
+         <if test="gubun != null and gubun != ''">
+            AND GUBUN = #{gubun}
+        </if>
+        <if test="gubun2 != null and gubun2 != ''">
+        	<choose>
+        		<when test="gubun2 != null and gubun2 == '미정'">
+        			AND (GUBUN2 = '' OR GUBUN2 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN2 = #{gubun2}
+        		</otherwise>
+        	</choose>
+        </if>
+        <if test="gubun3 != null and gubun3 != ''">
+            <choose>
+        		<when test="gubun3 != null and gubun3 == '미정'">
+        			AND (GUBUN3 = '' OR GUBUN3 IS NULL)
+        		</when>
+        		<otherwise>
+        			AND GUBUN3 = #{gubun3}
+        		</otherwise>
+        	</choose>
+        </if>    
+        AND 수량 > 0
+        <if test="gubun4 != null and gubun4 != ''">
+        	AND BOOK_ID IN(${gubun4})
+        </if>
+    </where>
+</sql>
+
+<insert id="insertPurChase" parameterType = "PurChaseVO">
+	INSERT INTO 구매내역 (
+	    P_ID, 
+	    BOOK_ID, 
+	    P_IMGNAME, 
+	    P_ISBN, 
+	    USER_ID, 
+	    P_DATE, 
+	    P_SIZE, 
+	    RECEIPT, 
+	    PROBLEM,
+	    이름,
+	    ADDRESS,
+	    BOOK_TITLE,
+	    총가격,
+	    전화번호,
+	    처리완료일,
+	    구매방식,
+	    TID
+	) VALUES (
+	    (SELECT IFNULL(MAX(P_ID), 0) + 1 FROM 구매내역 a),     
+	    #{BOOK_ID},     
+	    #{P_IMGNAME},     
+	    #{P_ISBN},     
+	    #{USER_ID},     
+	    NOW(),     
+	    #{P_SIZE},     
+	    'N',     
+	    #{PROBLEM},
+	    #{이름},
+	    #{ADDRESS},
+	    #{BOOK_TITLE},
+	    #{총가격},
+	    #{전화번호},
+	    NOW(),
+	    #{구매방식},
+	    #{TID}     
+	)
+</insert>
+
+<update id="updateBookSize" parameterType="map">
+	UPDATE BOOKS
+	SET 수량 = 수량 - ${size}
+	WHERE BOOK_ID =#{id}
+</update>
+
+<select id="boolPurChase" parameterType="string" resultType="boolean">
+	SELECT CASE
+	WHEN EXISTS (SELECT 1 FROM 구매내역 WHERE BOOK_ID = #{value}) THEN 1
+	ELSE 0
+	END
+	AS result
+</select>
+
+<select id="selectOneByPurChase"  parameterType="string" resultType="PurChaseVO">
+	select * from 구매내역 where P_ID = #{value}
+</select>
+
+<update id="updatePurChaseRefund" parameterType="string">
+	UPDATE 구매내역
+	SET RECEIPT = 'R'
+	WHERE P_ID = #{value}
+</update>
+
+<update id="updateRefundBook" parameterType="string">
+	UPDATE BOOKS
+	SET 수량 = 수량 + (select P_SIZE from 구매내역 a where P_ID = #{value})
+	WHERE BOOK_ID = (select BOOK_ID from 구매내역 b where P_ID = #{value})
+</update>
+
+
+</mapper>
